@@ -47231,6 +47231,67 @@ paths:
       summary: Rename, share, annotate or archive a draft
       tags:
       - Actions
+  /v2/workspaces/{workspaceId}/projects/{projectId}/actions/programme-versions/{versionId}/apply-snapshot:
+    post:
+      operationId: v2_applyProgrammeVersionSnapshot
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: versionId
+        required: true
+        type: string
+      - enum:
+        - 'true'
+        in: header
+        name: X-Horizon-Product
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            dependencies:
+              items:
+                type: object
+              type: array
+            tasks:
+              items:
+                type: object
+              type: array
+            wbs:
+              items:
+                type: object
+              type: array
+          type: object
+      responses:
+        200:
+          description: '{message, applied: {tasks, dependencies, wbs}, tasks: {id:
+            view|null}, dependencies: {id: view|null}, wbs: {id: view}, propagated_wbs_ids}'
+        400:
+          description: Bad Request
+        401:
+          description: Unauthorized
+        404:
+          description: Not found or not visible to the caller
+        409:
+          description: 'A doc changed since the step ({message, code: snapshot_conflict,
+            conflicts: [{kind, id, reason, name?, updated_by}]}), or not an editable
+            draft'
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Undo or redo one step inside an editable draft
+      tags:
+      - Actions
   /v2/workspaces/{workspaceId}/projects/{projectId}/actions/programme-versions/{versionId}/dependencies:
     post:
       operationId: v2_createProgrammeVersionDependency
@@ -47428,6 +47489,64 @@ paths:
       security:
       - JWT_v2: []
       summary: Diff a programme version against live or another version
+      tags:
+      - Actions
+  /v2/workspaces/{workspaceId}/projects/{projectId}/actions/programme-versions/{versionId}/paste:
+    post:
+      operationId: v2_pasteProgrammeVersionTasks
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: versionId
+        required: true
+        type: string
+      - enum:
+        - 'true'
+        in: header
+        name: X-Horizon-Product
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            anchor_start:
+              type: string
+            links:
+              items:
+                type: object
+              type: array
+            tasks:
+              items:
+                type: object
+              type: array
+          type: object
+      responses:
+        201:
+          description: '{message, tasks: [{key, action_id, start_date, end_date}],
+            dependencies: [{dependency_id, predecessor_action_id, successor_action_id}],
+            warnings, propagated_wbs_ids}'
+        400:
+          description: Bad Request
+        401:
+          description: Unauthorized
+        404:
+          description: Not found or not visible to the caller
+        409:
+          description: Not an editable draft
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Paste copied rows into an editable draft
       tags:
       - Actions
   /v2/workspaces/{workspaceId}/projects/{projectId}/actions/programme-versions/{versionId}/propagate:
