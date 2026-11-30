@@ -78390,6 +78390,17 @@ paths:
         required: true
         schema:
           properties:
+            clause_ref:
+              type: string
+            evidence_source:
+              enum:
+              - upload
+              - ds_site_form
+              - portal
+              type: string
+            expiry_date:
+              format: date
+              type: string
             name:
               type: string
             required_before:
@@ -78398,7 +78409,25 @@ paths:
               - every_payment
               - practical_completion
               - final_payment
+              - before_claiming_linked_line
+              - at_completion_of_linked_line
               type: string
+            sov_line_ids:
+              items:
+                type: string
+              type: array
+            stage:
+              type: string
+            type:
+              enum:
+              - warranty
+              - certification
+              - swms
+              - insurance
+              - other
+              type: string
+            warranty_period_months:
+              type: integer
           required:
           - name
           - required_before
@@ -78504,6 +78533,17 @@ paths:
         required: true
         schema:
           properties:
+            clause_ref:
+              type: string
+            evidence_source:
+              enum:
+              - upload
+              - ds_site_form
+              - portal
+              type: string
+            expiry_date:
+              format: date
+              type: string
             name:
               type: string
             required_before:
@@ -78512,7 +78552,25 @@ paths:
               - every_payment
               - practical_completion
               - final_payment
+              - before_claiming_linked_line
+              - at_completion_of_linked_line
               type: string
+            sov_line_ids:
+              items:
+                type: string
+              type: array
+            stage:
+              type: string
+            type:
+              enum:
+              - warranty
+              - certification
+              - swms
+              - insurance
+              - other
+              type: string
+            warranty_period_months:
+              type: integer
           type: object
       responses:
         200:
@@ -78553,6 +78611,7 @@ paths:
         type: string
       - enum:
         - receive
+        - approve
         - waive
         - reopen
         in: path
@@ -78570,7 +78629,15 @@ paths:
               type: string
             document_series_id:
               type: string
+            evidence_source:
+              enum:
+              - upload
+              - ds_site_form
+              - portal
+              type: string
             file_type:
+              type: string
+            note:
               type: string
             reason:
               type: string
@@ -78588,7 +78655,7 @@ paths:
           description: Action not allowed in the condition's current status
       security:
       - JWT_v2: []
-      summary: Receive, waive or reopen a payment condition
+      summary: Receive, approve, waive or reopen a payment condition
       tags:
       - Cost
       x-min-permissions: isCostUser
