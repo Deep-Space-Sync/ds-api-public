@@ -8940,6 +8940,36 @@ paths:
       summary: Which site induction submitters are not in the builder's directory
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/me:
+    get:
+      operationId: v2_portalV2GetMySiteOnboarding
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        404:
+          description: The project does not exist in this workspace, or is archived
+        500:
+          description: Internal Server Error
+        503:
+          description: The workspace, the project or the caller's profile could not
+            be read
+      security:
+      - JWT_v2: []
+      summary: The caller's own site onboarding steps on one project, and the site
+        sign-in link once all are done
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/subcontracts/{subcontractId}/people:
     get:
       operationId: v2_portalV2GetSubcontractPeople
