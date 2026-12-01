@@ -1952,6 +1952,248 @@ paths:
       summary: Get file version history
       tags:
       - Get Data
+  /v2/gate-integration/v1/oauth/token:
+    post:
+      operationId: v2_gateIntegrationIssueToken
+      responses:
+        200:
+          description: OK - access_token, token_type and expires_in
+        400:
+          description: invalid_request or unsupported_grant_type
+        401:
+          description: invalid_client
+        500:
+          description: server_error
+      summary: Exchange a gate system's client id and secret for an access token
+      tags:
+      - PortalApi
+  /v2/gate-integration/v1/ping:
+    get:
+      operationId: v2_gateIntegrationPing
+      responses:
+        200:
+          description: OK
+        401:
+          description: The access token is missing, invalid or expired
+        500:
+          description: Unexpected error
+      summary: Check connectivity and the access token
+      tags:
+      - PortalApi
+  /v2/gate-integration/v1/projects:
+    get:
+      operationId: v2_gateIntegrationListProjects
+      parameters:
+      - in: query
+        name: limit
+        required: false
+        type: string
+      - in: query
+        name: cursor
+        required: false
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Invalid request, or an invalid or expired cursor
+        401:
+          description: The access token is missing, invalid or expired
+        404:
+          description: Not found in this workspace
+        500:
+          description: Unexpected error
+      summary: The projects switched on for the gate system
+      tags:
+      - PortalApi
+  /v2/gate-integration/v1/projects/{projectId}:
+    get:
+      operationId: v2_gateIntegrationGetProject
+      parameters:
+      - in: path
+        name: projectId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Invalid request, or an invalid or expired cursor
+        401:
+          description: The access token is missing, invalid or expired
+        404:
+          description: Not found in this workspace
+        500:
+          description: Unexpected error
+      summary: One project
+      tags:
+      - PortalApi
+  /v2/gate-integration/v1/projects/{projectId}/companies:
+    get:
+      operationId: v2_gateIntegrationListProjectCompanies
+      parameters:
+      - in: path
+        name: projectId
+        required: true
+        type: string
+      - in: query
+        name: limit
+        required: false
+        type: string
+      - in: query
+        name: cursor
+        required: false
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Invalid request, or an invalid or expired cursor
+        401:
+          description: The access token is missing, invalid or expired
+        404:
+          description: Not found in this workspace
+        500:
+          description: Unexpected error
+      summary: The employers of the workers on a project
+      tags:
+      - PortalApi
+  /v2/gate-integration/v1/projects/{projectId}/companies/{companyId}:
+    get:
+      operationId: v2_gateIntegrationGetProjectCompany
+      parameters:
+      - in: path
+        name: projectId
+        required: true
+        type: string
+      - in: path
+        name: companyId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Invalid request, or an invalid or expired cursor
+        401:
+          description: The access token is missing, invalid or expired
+        404:
+          description: Not found in this workspace
+        500:
+          description: Unexpected error
+      summary: One company of a worker on the project
+      tags:
+      - PortalApi
+  /v2/gate-integration/v1/projects/{projectId}/workers:
+    get:
+      operationId: v2_gateIntegrationListProjectWorkers
+      parameters:
+      - in: path
+        name: projectId
+        required: true
+        type: string
+      - in: query
+        name: updatedSince
+        required: false
+        type: string
+      - in: query
+        name: limit
+        required: false
+        type: string
+      - in: query
+        name: cursor
+        required: false
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Invalid request, or an invalid or expired cursor
+        401:
+          description: The access token is missing, invalid or expired
+        404:
+          description: Not found in this workspace
+        500:
+          description: Unexpected error
+      summary: The workers on a project and whether each may enter
+      tags:
+      - PortalApi
+  /v2/gate-integration/v1/projects/{projectId}/workers/{workerId}:
+    get:
+      operationId: v2_gateIntegrationGetProjectWorker
+      parameters:
+      - in: path
+        name: projectId
+        required: true
+        type: string
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Invalid request, or an invalid or expired cursor
+        401:
+          description: The access token is missing, invalid or expired
+        404:
+          description: Not found in this workspace
+        500:
+          description: Unexpected error
+      summary: One worker on a project
+      tags:
+      - PortalApi
+  /v2/gate-integration/v1/projects/{projectId}/workers/{workerId}/events:
+    post:
+      operationId: v2_gateIntegrationCreateGateEvent
+      parameters:
+      - in: path
+        name: projectId
+        required: true
+        type: string
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            eventId:
+              type: string
+            eventTime:
+              format: date-time
+              type: string
+            eventType:
+              enum:
+              - sign_in
+              - sign_out
+              type: string
+            gateId:
+              type: string
+          required:
+          - eventId
+          - eventType
+          - eventTime
+          type: object
+      responses:
+        200:
+          description: The eventId was already recorded
+        201:
+          description: Recorded
+        400:
+          description: Invalid request, or an invalid or expired cursor
+        401:
+          description: The access token is missing, invalid or expired
+        404:
+          description: Not found in this workspace
+        500:
+          description: Unexpected error
+      summary: Report a gate sign-in or sign-out
+      tags:
+      - PortalApi
   /v2/global-companies:
     get:
       operationId: v2_getGlobalCompanies
@@ -6880,6 +7122,187 @@ paths:
       summary: Create or replace global permissions registry
       tags:
       - Roles
+  /v2/portal-v2/workspaces/{workspaceId}/gate-integration/{integrationId}:
+    get:
+      operationId: v2_portalV2GetGateIntegration
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: integrationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - gate integrations are set up by Deep Space staff
+        404:
+          description: No such workspace or gate integration
+        500:
+          description: Internal Server Error
+        503:
+          description: The connection record could not be read or written
+      security:
+      - JWT_v2: []
+      summary: Where a workspace's gate integration stands
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/gate-integration/{integrationId}/credential:
+    delete:
+      operationId: v2_portalV2SwitchOffGateIntegrationCredential
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: integrationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - gate integrations are set up by Deep Space staff
+        404:
+          description: No such workspace or gate integration
+        409:
+          description: The workspace has a different kind of record under this integration
+            id
+        500:
+          description: Internal Server Error
+        503:
+          description: The connection record could not be read or written
+      security:
+      - JWT_v2: []
+      summary: Switch a workspace's gate credential off
+      tags:
+      - PortalApi
+    post:
+      operationId: v2_portalV2IssueGateIntegrationCredential
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: integrationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK - client_id and client_secret
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - gate integrations are set up by Deep Space staff
+        404:
+          description: No such workspace or gate integration
+        409:
+          description: The workspace has a different kind of record under this integration
+            id
+        500:
+          description: Internal Server Error
+        503:
+          description: The connection record could not be read or written
+      security:
+      - JWT_v2: []
+      summary: Issue a workspace's gate credential, or rotate it
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/gate-integration/{integrationId}/refresh:
+    post:
+      operationId: v2_portalV2RefreshGateIntegration
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: integrationId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            apply:
+              type: boolean
+            project_id:
+              type: integer
+          type: object
+      responses:
+        200:
+          description: OK - the refresh report
+        400:
+          description: The request is not valid
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - gate integrations are set up by Deep Space staff
+        404:
+          description: No such workspace or gate integration
+        500:
+          description: Internal Server Error
+        503:
+          description: The connection record could not be read or written
+      security:
+      - JWT_v2: []
+      summary: Refresh a workspace's stored gate records now
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/gate-integration/{integrationId}/settings:
+    put:
+      operationId: v2_portalV2SaveGateIntegrationSettings
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: integrationId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            enabled_project_ids:
+              items:
+                type: integer
+              type: array
+            issue_qr:
+              type: boolean
+          type: object
+      responses:
+        200:
+          description: OK - the status
+        400:
+          description: The settings are not valid
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - gate integrations are set up by Deep Space staff
+        404:
+          description: No such workspace or gate integration
+        500:
+          description: Internal Server Error
+        503:
+          description: The connection record could not be read or written
+      security:
+      - JWT_v2: []
+      summary: Choose the projects a gate system may read
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/project-inductions:
     get:
       operationId: v2_portalV2ListProjectInductions
