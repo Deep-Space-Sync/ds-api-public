@@ -33532,6 +33532,116 @@ paths:
       summary: Take a permit's due snapshots
       tags:
       - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/permits/{submissionId}/status-changes:
+    get:
+      operationId: v2_dsSitePermitStatusChanges
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: submissionId
+        required: true
+        type: string
+      responses:
+        200:
+          description: The permit's status changes as history entries
+        401:
+          description: Unauthorized, or a portal user
+        404:
+          description: Invalid path
+        405:
+          description: Method not allowed
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: A permit's status changes made by Deep Space
+      tags:
+      - DS Site Admin Integrations
+    post:
+      operationId: v2_dsSitePermitStatusChangesCreate
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: submissionId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: The status was written and recorded
+        400:
+          description: Bad body
+        401:
+          description: Unauthorized, or a portal user
+        404:
+          description: No such permit, not a register permit, or no DS Site channel
+        405:
+          description: Method not allowed
+        409:
+          description: The permit's current status does not allow it
+        422:
+          description: A draft, no such status on the form, or the form's edit access
+            is off
+        500:
+          description: Internal Server Error
+        502:
+          description: DS Site failed
+        503:
+          description: The workspace's DS Site channel could not be resolved
+      security:
+      - JWT_v2: []
+      summary: Suspend or close a permit
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/permits/{submissionId}/status-changes/approval:
+    post:
+      operationId: v2_dsSitePermitStatusFromApproval
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: submissionId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: What was done
+        400:
+          description: No approval_id
+        403:
+          description: Not Deep Space's M2M token
+        404:
+          description: Invalid path
+        405:
+          description: Method not allowed
+        500:
+          description: Internal Server Error
+        502:
+          description: DS Site failed
+        503:
+          description: The workspace's DS Site channel could not be resolved
+      security:
+      - JWT_v2: []
+      summary: Set a permit Active after its approval was approved
+      tags:
+      - DS Site Admin Integrations
   /v2/workspaces/{workspaceId}/ds-site/permits/{submissionId}/swms-check:
     get:
       operationId: v2_dsSitePermitSwmsCheck
