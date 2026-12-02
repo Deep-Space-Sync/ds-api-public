@@ -8538,6 +8538,46 @@ paths:
       summary: List portal issued Subcontracts (v2)
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontracts/{subcontractId}/decline:
+    post:
+      operationId: v2_portalV2DeclineSubcontract
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: subcontractId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Bad Request - a reason is required
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - role lacks the contracts_orders feature or user
+            has no company assignment
+        404:
+          description: Not Found - no such subcontract, or it is not issued to the
+            caller's company
+        409:
+          description: Conflict - the subcontract is not awaiting the caller's signature
+        500:
+          description: Internal Server Error
+        502:
+          description: The decline could not be recorded; safe to retry
+      security:
+      - JWT_v2: []
+      summary: Decline an issued subcontract with a reason (v2)
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontracts/{subcontractId}/signing-session:
     post:
       operationId: v2_portalV2CreateSubcontractSigningSession
@@ -9891,6 +9931,30 @@ paths:
       security:
       - JWT_v2: []
       summary: The caller's Horizon role in every workspace they hold one in
+      tags:
+      - PortalApi
+  /v2/portal/public/esign/signing-sessions/{token}/decline:
+    post:
+      operationId: v2_portalApiPublicEsignDecline
+      parameters:
+      - in: path
+        name: token
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Bad Request
+        403:
+          description: Forbidden
+        409:
+          description: Conflict - the document is no longer awaiting this signer
+        500:
+          description: Internal Server Error
+        502:
+          description: The decline could not be recorded; safe to retry
+      summary: Decline an e-sign request publicly
       tags:
       - PortalApi
   /v2/portal/public/esign/signing-sessions/{token}/submissions:
@@ -79505,6 +79569,64 @@ paths:
       tags:
       - Cost
       x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/subcontracts/{subcontractId}/return-by-subcontractor:
+    post:
+      operationId: v2_returnSubcontractBySubcontractor
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: subcontractId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            by_email:
+              type: string
+            by_name:
+              type: string
+            reason:
+              type: string
+            signing_request_id:
+              type: string
+            source:
+              enum:
+              - signing_page
+              - portal
+              type: string
+          required:
+          - reason
+          - signing_request_id
+          - source
+          type: object
+      responses:
+        200:
+          description: Subcontract returned to Draft (or already returned for this
+            signing request)
+        400:
+          description: Missing reason, signing request or source
+        403:
+          description: Caller is not a Deep Space service
+        404:
+          description: Subcontract not found
+        409:
+          description: Not sent for execution, already signed, superseded signing
+            request, or downstream records exist
+      security:
+      - JWT_v2: []
+      summary: Return a subcontract to Draft because the subcontractor declined it
+      tags:
+      - Cost
+      x-min-permissions: isAdmin
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/subcontracts/{subcontractId}/revert-to-draft:
     get:
       operationId: v2_getSubcontractRevertEligibility
