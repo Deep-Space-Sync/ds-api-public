@@ -26259,6 +26259,9 @@ paths:
           description: Validation error
         401:
           description: Unauthorized
+        409:
+          description: PRE-620. bid_package_id names a published or closed package
+            (a KAI draft goes through an addendum there).
         500:
           description: Internal Server Error
       security:
@@ -26464,6 +26467,9 @@ paths:
           description: Unauthorized
         404:
           description: Scope template not found
+        409:
+          description: PRE-620. A bid package's copy whose package is published (a
+            change tenderers would see; change it through an addendum) or closed.
         500:
           description: Internal Server Error
       security:
@@ -26494,6 +26500,9 @@ paths:
           description: Unauthorized
         404:
           description: Source scope template not found
+        409:
+          description: PRE-620. A new version of a package's copy, or attaching a
+            template to a package, once the package is published or closed.
         500:
           description: Internal Server Error
       security:
@@ -28309,8 +28318,8 @@ paths:
         404:
           description: Tender package not found
         409:
-          description: PRE-611. tags_template_id changed on a published package (use
-            an addendum) or a closed one.
+          description: PRE-611 / PRE-620. tags_template_id or scope_template_id changed
+            on a published package (use an addendum) or a closed one.
         500:
           description: Internal Server Error
       security:
@@ -28456,6 +28465,23 @@ paths:
               - entitled
               - all
               type: string
+            scope:
+              properties:
+                sections:
+                  items:
+                    type: object
+                  type: array
+                sections_order:
+                  items:
+                    type: string
+                  type: array
+                template_id:
+                  type: string
+                template_name:
+                  type: string
+                trade_name:
+                  type: string
+              type: object
             section_order:
               items:
                 type: string
@@ -28504,9 +28530,10 @@ paths:
         401:
           description: Unauthorized
         404:
-          description: Tender package (or tag set) not found
+          description: Tender package (or tag set, or scope template) not found
         409:
-          description: The package has an award, or its tags changed meanwhile (PRE-608)
+          description: The package has an award, or its tags (PRE-608) or scope (PRE-620)
+            changed meanwhile
         500:
           description: Internal Server Error
       security:
