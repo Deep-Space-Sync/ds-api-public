@@ -9290,6 +9290,78 @@ paths:
       summary: Which site induction submitters are not in the builder's directory
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/attendance:
+    get:
+      operationId: v2_portalV2GetSiteAttendance
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: date
+        required: false
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: date is not a day
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        500:
+          description: Internal Server Error
+        503:
+          description: The sign-ins could not be read
+      security:
+      - JWT_v2: []
+      summary: Who signed in to a project on a site day
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/attendance/sign-out:
+    post:
+      operationId: v2_portalV2SignOutSitePerson
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        400:
+          description: date is not a day
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        409:
+          description: That visit is not one of this project's
+        422:
+          description: sign_out_id is missing
+        500:
+          description: Internal Server Error
+        503:
+          description: The sign-out could not be written
+      security:
+      - JWT_v2: []
+      summary: Sign someone out of a project's site
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/briefing:
     get:
       operationId: v2_portalV2GetSiteBriefing
@@ -9610,6 +9682,66 @@ paths:
       security:
       - JWT_v2: []
       summary: The caller has read today's site briefing
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/me/sign-out:
+    post:
+      operationId: v2_portalV2SignOutMeFromSite
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        404:
+          description: The project does not exist in this workspace, or is archived
+        409:
+          description: The caller is not signed in to this site today
+        500:
+          description: Internal Server Error
+        503:
+          description: The sign-out could not be written
+      security:
+      - JWT_v2: []
+      summary: The caller signs themselves out of a project's site
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/waiting:
+    get:
+      operationId: v2_portalV2GetSiteWaiting
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        500:
+          description: Internal Server Error
+        503:
+          description: The notes could not be read
+      security:
+      - JWT_v2: []
+      summary: People waiting on the builder on a project
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}:
