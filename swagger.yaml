@@ -7234,6 +7234,31 @@ paths:
       summary: Email one person of a company their Worker Induction, from the builder
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/company-induction:
+    get:
+      operationId: v2_portalV2GetMyCompanyInduction
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - not a subcontractor portal user in this workspace,
+            or the account has no company
+        500:
+          description: Internal Server Error
+        503:
+          description: The builder's setup or DS Site could not be read
+      security:
+      - JWT_v2: []
+      summary: The caller's own company's company induction at this builder
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/gate-integration/{integrationId}:
     get:
       operationId: v2_portalV2GetGateIntegration
@@ -7462,6 +7487,32 @@ paths:
       - JWT_v2: []
       summary: The caller's own held projects, with what is left before access and
         the links to do it
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/project-inductions/onboarding:
+    get:
+      operationId: v2_portalV2ListCompanyOnboarding
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller's role does not allow managing their
+            company's team
+        500:
+          description: Internal Server Error
+        503:
+          description: The company's projects or people could not be read
+      security:
+      - JWT_v2: []
+      summary: The company's onboarding progress on every project the caller can manage,
+        for the portal home tiles
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/project-inductions/projects/{projectId}/onboarding:
@@ -7968,6 +8019,36 @@ paths:
       security:
       - JWT_v2: []
       summary: Close out one of the company's Permits to Work
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/project-team:
+    get:
+      operationId: v2_portalV2GetProjectTeam
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller holds no portal role in this workspace
+        404:
+          description: Project not found or the caller has no access to it
+        500:
+          description: Internal Server Error
+        503:
+          description: Project access or the project roles could not be read
+      security:
+      - JWT_v2: []
+      summary: The builder's project team on one project, for the portals
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/purchase-orders:
