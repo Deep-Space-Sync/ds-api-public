@@ -7122,6 +7122,118 @@ paths:
       summary: Create or replace global permissions registry
       tags:
       - Roles
+  /v2/portal-v2/workspaces/{workspaceId}/companies/{companyId}/company-induction/people:
+    post:
+      operationId: v2_portalV2CompanyInductionPeople
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: companyId
+        required: true
+        type: integer
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            approved_by:
+              type: string
+            approved_by_email:
+              type: string
+            submission_id:
+              type: string
+          type: object
+      responses:
+        200:
+          description: OK - each person's outcome
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - not a Deep Space service
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Set up the people an approved company induction names
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/companies/{companyId}/company-induction/send:
+    post:
+      operationId: v2_portalV2SendCompanyInduction
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: companyId
+        required: true
+        type: integer
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            email:
+              type: string
+            form_alias:
+              type: string
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller holds no Active role in the workspace,
+            or holds a portal role
+        500:
+          description: Internal Server Error
+        503:
+          description: The caller's role could not be read
+      security:
+      - JWT_v2: []
+      summary: Email a company its company induction, from the builder
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/companies/{companyId}/worker-inductions/{memberId}/send:
+    post:
+      operationId: v2_portalV2SendCompanyWorkerInduction
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: companyId
+        required: true
+        type: integer
+      - in: path
+        name: memberId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller holds no Active role in the workspace,
+            or holds a portal role
+        404:
+          description: The person is not a member of that company
+        500:
+          description: Internal Server Error
+        503:
+          description: The caller's role could not be read
+      security:
+      - JWT_v2: []
+      summary: Email one person of a company their Worker Induction, from the builder
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/gate-integration/{integrationId}:
     get:
       operationId: v2_portalV2GetGateIntegration
@@ -32390,6 +32502,55 @@ paths:
       security:
       - JWT_v2: []
       summary: Create or update form workflow metadata mapping
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/form-workflows/company-induction-status/submissions/{submissionId}/status:
+    patch:
+      operationId: v2_updateCompanyInductionStatus
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: submissionId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            actor_user_email:
+              type: string
+            actor_user_id:
+              type: string
+            company_global_id:
+              type: string
+            status:
+              type: string
+          required:
+          - status
+          type: object
+      responses:
+        200:
+          description: Status written (and, on approval, the people step's outcome
+            under data.people)
+        400:
+          description: Bad Request
+        401:
+          description: Unauthorized
+        409:
+          description: The workspace has no company induction status field, or the
+            submission lacks it
+        500:
+          description: Internal Server Error
+        502:
+          description: DS Site could not be reached or rejected the change
+      security:
+      - JWT_v2: []
+      summary: Set a company induction's DS Site status; on approval, set up the people
+        it names
       tags:
       - DS Site Admin Integrations
   /v2/workspaces/{workspaceId}/ds-site/form-workflows/{formWorkflowId}:
