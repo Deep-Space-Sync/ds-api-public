@@ -26180,6 +26180,9 @@ paths:
           description: Unauthorized
         404:
           description: Tags template not found
+        409:
+          description: PRE-611. A bid package's copy whose package is published (a
+            change tenderers would see; change it through an addendum) or closed.
         500:
           description: Internal Server Error
       security:
@@ -26222,6 +26225,9 @@ paths:
           description: Unauthorized
         404:
           description: Source tags template not found
+        409:
+          description: 'The bid package is published or closed: PRE-598 replace, PRE-611
+            attaching a set or a new version of a package''s copy.'
         500:
           description: Internal Server Error
       security:
@@ -26278,6 +26284,9 @@ paths:
           description: Unauthorized
         404:
           description: Tags template not found
+        409:
+          description: PRE-611. A bid package's copy whose package is published or
+            closed.
         500:
           description: Internal Server Error
       security:
@@ -27531,6 +27540,9 @@ paths:
           description: Unauthorized
         404:
           description: Tender package not found
+        409:
+          description: PRE-611. tags_template_id changed on a published package (use
+            an addendum) or a closed one.
         500:
           description: Internal Server Error
       security:
@@ -27684,10 +27696,12 @@ paths:
               type: string
             tags:
               properties:
+                tags:
+                  items:
+                    type: object
+                  type: array
                 template_id:
                   type: string
-              required:
-              - template_id
               type: object
             tender_set_id:
               type: string
