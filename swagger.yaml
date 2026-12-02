@@ -9471,6 +9471,83 @@ paths:
       summary: Take a project's site briefing down
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/briefings:
+    get:
+      operationId: v2_portalV2ListSiteBriefings
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: limit
+        required: false
+        type: integer
+      - in: query
+        name: before
+        required: false
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: limit is not between 1 and 50
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        422:
+          description: limit is not a number
+        500:
+          description: Internal Server Error
+        503:
+          description: The store could not be read
+      security:
+      - JWT_v2: []
+      summary: A project's site briefings, newest first
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/briefings/{briefingId}/audit:
+    get:
+      operationId: v2_portalV2GetSiteBriefingAudit
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: briefingId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace or is archived,
+            or it has no such briefing
+        500:
+          description: Internal Server Error
+        503:
+          description: The store could not be read
+      security:
+      - JWT_v2: []
+      summary: One site briefing and everything that happened to it
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/me:
     get:
       operationId: v2_portalV2GetMySiteOnboarding
