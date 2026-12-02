@@ -7259,6 +7259,38 @@ paths:
       summary: The caller's own company's company induction at this builder
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/contract-requirements/submissions/{submissionId}/capture:
+    post:
+      operationId: v2_portalV2CaptureContractRequirementSubmission
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: submissionId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK - received, unmatched or skipped
+        400:
+          description: Not a submission id
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - not Deep Space's own service
+        404:
+          description: DS Site has no such submission
+        500:
+          description: Internal Server Error
+        503:
+          description: DS Site or the requirements could not be reached; worth retrying
+      security:
+      - JWT_v2: []
+      summary: Hand in a contract requirement submitted in DS Site (service only)
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/gate-integration/{integrationId}:
     get:
       operationId: v2_portalV2GetGateIntegration
@@ -8769,6 +8801,91 @@ paths:
       security:
       - JWT_v2: []
       summary: Decline an issued subcontract with a reason (v2)
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontracts/{subcontractId}/requirements:
+    get:
+      operationId: v2_portalV2ListContractRequirements
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: subcontractId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - role lacks the contracts_orders feature or user
+            has no company assignment
+        404:
+          description: Not Found - no such subcontract, or it is not issued to the
+            caller's company on this project
+        500:
+          description: Internal Server Error
+        503:
+          description: The requirements could not be read; worth retrying
+      security:
+      - JWT_v2: []
+      summary: Your contract requirements on one subcontract
+      tags:
+      - PortalApi
+  ? /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontracts/{subcontractId}/requirements/{requirementId}/upload
+  : post:
+      consumes:
+      - multipart/form-data
+      operationId: v2_portalV2UploadContractRequirement
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: subcontractId
+        required: true
+        type: string
+      - in: path
+        name: requirementId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Received; the updated list
+        400:
+          description: The file is empty
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - role lacks the contracts_orders feature or user
+            has no company assignment
+        404:
+          description: No such subcontract or requirement for the caller's company
+        409:
+          description: The requirement is no longer outstanding
+        413:
+          description: The file is over 25 MB
+        415:
+          description: The file is not a PDF
+        500:
+          description: Internal Server Error
+        503:
+          description: The document could not be stored or recorded; worth retrying
+      security:
+      - JWT_v2: []
+      summary: Hand one outstanding contract requirement in with a PDF
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontracts/{subcontractId}/signing-session:
