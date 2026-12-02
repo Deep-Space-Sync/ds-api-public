@@ -9173,6 +9173,106 @@ paths:
       summary: Which site induction submitters are not in the builder's directory
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/briefing:
+    get:
+      operationId: v2_portalV2GetSiteBriefing
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        500:
+          description: Internal Server Error
+        503:
+          description: A read the answer rests on failed; nothing was written
+      security:
+      - JWT_v2: []
+      summary: The site briefing a project is showing today, and how many people have
+        read it
+      tags:
+      - PortalApi
+    post:
+      operationId: v2_portalV2PublishSiteBriefing
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        400:
+          description: No text, too much text, or a last day that is missing or before
+            today
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        422:
+          description: The body is not in the shape described
+        500:
+          description: Internal Server Error
+        503:
+          description: A read the answer rests on failed; nothing was written
+      security:
+      - JWT_v2: []
+      summary: Publish a site briefing for a project
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/briefing/withdraw:
+    post:
+      operationId: v2_portalV2WithdrawSiteBriefing
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        409:
+          description: 'That briefing is not the one showing: it was changed or taken
+            down already'
+        422:
+          description: briefing_id is missing
+        500:
+          description: Internal Server Error
+        503:
+          description: A read the answer rests on failed; nothing was written
+      security:
+      - JWT_v2: []
+      summary: Take a project's site briefing down
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/me:
     get:
       operationId: v2_portalV2GetMySiteOnboarding
@@ -9201,6 +9301,40 @@ paths:
       - JWT_v2: []
       summary: The caller's own site onboarding steps on one project, and the site
         sign-in link once all are done
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/me/briefing/read:
+    post:
+      operationId: v2_portalV2AcknowledgeSiteBriefing
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        404:
+          description: The project does not exist in this workspace, or is archived
+        409:
+          description: That briefing is not the one showing, or the caller still has
+            other steps to do
+        422:
+          description: briefing_id is missing
+        500:
+          description: Internal Server Error
+        503:
+          description: A read the answer rests on failed, or the record could not
+            be saved
+      security:
+      - JWT_v2: []
+      summary: The caller has read today's site briefing
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}:
