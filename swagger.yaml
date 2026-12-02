@@ -8970,6 +8970,217 @@ paths:
         sign-in link once all are done
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}:
+    get:
+      operationId: v2_portalV2GetWorkerSiteOnboarding
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's staff, or is not
+            the person assigned as Site Manager on this project
+        404:
+          description: The project does not exist in this workspace or is archived,
+            or there is no such worker
+        500:
+          description: Internal Server Error
+        503:
+          description: The caller's role, the Site Manager assignment or the worker's
+            steps could not be read
+      security:
+      - JWT_v2: []
+      summary: One worker's site onboarding steps on one project, for that project's
+        Site Manager
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}/companies:
+    get:
+      operationId: v2_portalV2ListWorkerCompaniesAsSiteManager
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's staff, or is not
+            the person assigned as Site Manager on this project
+        404:
+          description: The project does not exist in this workspace or is archived,
+            or there is no such worker
+        500:
+          description: Internal Server Error
+        503:
+          description: The project's companies could not be read
+      security:
+      - JWT_v2: []
+      summary: The project's team list, for the Site Manager to put a worker with
+        their company
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}/company:
+    post:
+      operationId: v2_portalV2SetWorkerCompanyAsSiteManager
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: The company is not on this project's team list
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's staff, or is not
+            the person assigned as Site Manager on this project
+        404:
+          description: The project does not exist in this workspace or is archived,
+            or there is no such worker
+        409:
+          description: The worker belongs to another company, already holds a role
+            or a membership at this builder, or their email is not their account alone
+        422:
+          description: company_id is missing or not a positive integer
+        500:
+          description: Internal Server Error
+        502:
+          description: A step of setting the worker up (workspace provisioning, the
+            company link or the role) was refused or failed downstream. Nothing further
+            was written, and sending the same request again finishes it
+        503:
+          description: A read the set-up rests on failed; nothing was written
+      security:
+      - JWT_v2: []
+      summary: The Site Manager says which of the project's companies a worker is
+        with
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}/site-induction/inducted:
+    post:
+      operationId: v2_portalV2MarkSiteInductedAsSiteManager
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's staff, or is not
+            the person assigned as Site Manager on this project
+        404:
+          description: The project does not exist in this workspace or is archived,
+            or there is no such worker
+        409:
+          description: It is not waiting for approval any more, it is not the latest
+            submission, or it was decided first
+        422:
+          description: The body is missing submission_id
+        500:
+          description: Internal Server Error
+        502:
+          description: DS Site refused the write
+        503:
+          description: A read the approval rests on failed, or DS Site could not be
+            reached
+      security:
+      - JWT_v2: []
+      summary: The Site Manager approves a worker's site induction for the project
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}/worker-induction/decision:
+    post:
+      operationId: v2_portalV2DecideWorkerInductionAsSiteManager
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Bad Request - an unknown decision, or a rejection with no reason
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's staff, or is not
+            the person assigned as Site Manager on this project
+        404:
+          description: The project does not exist in this workspace or is archived,
+            or there is no such worker
+        409:
+          description: It is not waiting for this decision any more, it is not the
+            latest submission, or someone decided it first
+        422:
+          description: The body is missing a field
+        500:
+          description: Internal Server Error
+        503:
+          description: A read the decision rests on failed; nothing was written
+      security:
+      - JWT_v2: []
+      summary: The Site Manager approves a worker's Worker Induction, or sends it
+        back with a reason
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/subcontracts/{subcontractId}/people:
     get:
       operationId: v2_portalV2GetSubcontractPeople
