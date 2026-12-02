@@ -12046,6 +12046,55 @@ paths:
       summary: Get Workforce & Plant form entry detail
       tags:
       - PortalApi
+  /v2/portal/workspaces/{workspaceId}/subcontracts/{subcontractId}/execution-pack/send:
+    post:
+      operationId: v2_portalApiSendSubcontractExecutionPack
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: subcontractId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            send_note:
+              maxLength: 2000
+              type: string
+            trigger:
+              default: resend
+              enum:
+              - resend
+              - manual_execution
+              - reconciler
+              - capture_route
+              type: string
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: No builder write permission on the record's project
+        404:
+          description: Subcontract not found in the workspace
+        422:
+          description: Unknown trigger, or a send_note over 2000 characters
+        500:
+          description: Internal Server Error
+        502:
+          description: The mail service refused the email or did not confirm it
+      security:
+      - JWT_v2: []
+      summary: Send or re-send a subcontract's execution pack (COM-1203 / COM-1416)
+      tags:
+      - PortalApi
   /v2/portal/workspaces/{workspaceId}/team/access:
     get:
       operationId: v2_portalApiGetTeamAccess
@@ -89930,6 +89979,40 @@ paths:
       security:
       - JWT_v2: []
       summary: Create a draft transmittal
+      tags:
+      - transmittals
+  /v2/workspaces/{workspaceId}/projects/{projectId}/transmittals_v2/contract-set-defaults:
+    get:
+      operationId: v2_getContractSetDefaultsV2
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: subcontract_id
+        required: true
+        type: string
+      responses:
+        200:
+          description: Successful Response
+          schema:
+            type: object
+        401:
+          description: Unauthorized
+        404:
+          description: Subcontract not found
+        422:
+          description: Validation Error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Defaults for a subcontract's contract set
       tags:
       - transmittals
   /v2/workspaces/{workspaceId}/projects/{projectId}/transmittals_v2/documents/distributions:
