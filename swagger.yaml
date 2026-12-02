@@ -9355,6 +9355,87 @@ paths:
       summary: Publish a site briefing for a project
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/briefing/read-days:
+    get:
+      operationId: v2_portalV2GetSiteBriefingReadDays
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: start
+        required: true
+        type: string
+      - in: query
+        name: end
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: start or end is not a day, the run is backwards, or it is longer
+            than 31 days
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        422:
+          description: start or end is missing
+        500:
+          description: Internal Server Error
+        503:
+          description: A store the answer rests on could not be read
+      security:
+      - JWT_v2: []
+      summary: For each site day in a run of days, whether a site briefing was showing
+        and who read one
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/briefing/reads:
+    get:
+      operationId: v2_portalV2GetSiteBriefingReads
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: date
+        required: false
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: date is not a day
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's own staff
+        404:
+          description: The project does not exist in this workspace, or is archived
+        500:
+          description: Internal Server Error
+        503:
+          description: A store the answer rests on could not be read
+      security:
+      - JWT_v2: []
+      summary: Who signed in to a project on a site day, and who of them has read
+        the site briefing
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/briefing/withdraw:
     post:
       operationId: v2_portalV2WithdrawSiteBriefing
