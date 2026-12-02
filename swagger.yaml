@@ -103784,6 +103784,9 @@ paths:
                       nominated:
                         default: false
                         type: boolean
+                      omit_terms_attachments:
+                        default: false
+                        type: boolean
                       page_orientation:
                         default: portrait
                         enum:
@@ -103973,6 +103976,9 @@ paths:
                         default: false
                         type: boolean
                       nominated:
+                        default: false
+                        type: boolean
+                      omit_terms_attachments:
                         default: false
                         type: boolean
                       page_orientation:
