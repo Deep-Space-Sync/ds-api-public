@@ -48711,6 +48711,60 @@ paths:
       summary: Get optimized network diagram data for critical path visualization
       tags:
       - Actions
+  /v2/workspaces/{workspaceId}/projects/{projectId}/actions/programme-order:
+    post:
+      operationId: v2_renumberProgrammeRows
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - enum:
+        - 'true'
+        in: header
+        name: X-Horizon-Product
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            rows:
+              items:
+                properties:
+                  id:
+                    type: string
+                  kind:
+                    enum:
+                    - task
+                    - wbs
+                    type: string
+                type: object
+              type: array
+          type: object
+      responses:
+        200:
+          description: '{message, rows: [{kind, id, row_position}]}'
+        400:
+          description: Bad Request (malformed, a row listed twice, or rows under different
+            parents)
+        401:
+          description: Unauthorized
+        404:
+          description: Some rows are not in the project's live programme ({message,
+            rows})
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Renumber one sibling group of the live programme
+      tags:
+      - Actions
   /v2/workspaces/{workspaceId}/projects/{projectId}/actions/programme-versions:
     get:
       operationId: v2_listProgrammeVersions
