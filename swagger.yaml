@@ -92854,12 +92854,16 @@ paths:
         name: status
         required: false
         type: string
+      - in: query
+        name: groupBy
+        required: false
+        type: string
       responses:
         200:
           description: rows, groups, totals and meta
         400:
-          description: Unknown status, invalid period, or report_date not a YYYY-MM-DD
-            within a day of today
+          description: Unknown status or groupBy, invalid period, or report_date not
+            a YYYY-MM-DD within a day of today
         403:
           description: VIEW is not enabled for this reporting feature
         404:
