@@ -32072,6 +32072,67 @@ paths:
       - Cost
       x-ds-test-enabled: true
       x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/cost/xero-bank-push/apply:
+    post:
+      operationId: v2_postXeroBankPushApply
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Successful response
+        401:
+          description: Unauthorized
+        403:
+          description: Caller cannot edit Payment Details
+        409:
+          description: Contacts sync is off, the pull setting is on, the Xero organisation
+            is unsupported, or Xero does not allow this connection to update bank
+            details
+        500:
+          description: Internal Server Error
+        502:
+          description: Xero's permission could not be read
+      security:
+      - JWT_v2: []
+      summary: COM-1644 Fill blank Xero bank accounts from Deep Space and turn the
+        push on
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/cost/xero-bank-push/preview:
+    post:
+      operationId: v2_postXeroBankPushPreview
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Successful response
+        401:
+          description: Unauthorized
+        403:
+          description: Caller cannot edit Payment Details
+        409:
+          description: Contacts sync is off, the pull setting is on, the Xero organisation
+            is unsupported, or Xero does not allow this connection to update bank
+            details
+        500:
+          description: Internal Server Error
+        502:
+          description: Xero's permission could not be read
+      security:
+      - JWT_v2: []
+      summary: COM-1644 Preview pushing Deep Space bank accounts to Xero (writes nothing)
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/cost/xero-sync/{syncId}:
     post:
       operationId: v2_postXeroSync
