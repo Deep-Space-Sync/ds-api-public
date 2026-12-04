@@ -7472,6 +7472,34 @@ paths:
       summary: Choose the projects a gate system may read
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/home-counts:
+    get:
+      operationId: v2_portalV2ReadHomeCounts
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: today
+        required: false
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller holds no subcontractor portal role at
+            this builder
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: The caller's pending programme bookings and overdue action items on
+        each of their projects, for the portal home
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/project-inductions:
     get:
       operationId: v2_portalV2ListProjectInductions
