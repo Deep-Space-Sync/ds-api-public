@@ -8867,6 +8867,59 @@ paths:
       summary: Your contract requirements on one subcontract
       tags:
       - PortalApi
+  ? /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontracts/{subcontractId}/requirements/{requirementId}/changes-requested/notify
+  : post:
+      operationId: v2_portalV2NotifyContractRequirementChangesRequested
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: subcontractId
+        required: true
+        type: string
+      - in: path
+        name: requirementId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            rev:
+              type: string
+          required:
+          - rev
+          type: object
+      responses:
+        200:
+          description: OK - sent, already_sent or no_recipient
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - not Deep Space's own service
+        404:
+          description: Subcontract, requirement or revision not found
+        409:
+          description: That revision has no changes requested
+        500:
+          description: Internal Server Error
+        502:
+          description: The mail service refused the email
+        503:
+          description: The requirements could not be read; worth retrying
+      security:
+      - JWT_v2: []
+      summary: Email the subcontractor that the builder requested changes (service
+        only)
+      tags:
+      - PortalApi
   ? /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontracts/{subcontractId}/requirements/{requirementId}/upload
   : post:
       consumes:
@@ -80587,6 +80640,8 @@ paths:
         - approve
         - waive
         - reopen
+        - request-changes
+        - retry-handover
         in: path
         name: action
         required: true
