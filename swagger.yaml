@@ -69621,6 +69621,81 @@ paths:
       - Cost
       x-ds-test-enabled: true
       x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/itp-handover/{itpId}:
+    get:
+      operationId: v2_getCostItpHandover
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: itpId
+        required: true
+        type: string
+      - in: query
+        name: spec_sections
+        required: false
+        type: string
+      responses:
+        200:
+          description: The ITP's spec sections and close-out items
+        400:
+          description: Bad request
+        401:
+          description: Unauthorized
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Get an ITP's Spec Sections and Close-out Items
+      tags:
+      - Cost - ITP Handover
+      x-min-permissions: isProjectMember
+    put:
+      operationId: v2_putCostItpHandover
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: itpId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            spec_sections:
+              items:
+                type: string
+              type: array
+          type: object
+      responses:
+        200:
+          description: Stored; the ITP's spec sections and close-out items
+        400:
+          description: Bad request
+        401:
+          description: Unauthorized
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Set an ITP's Spec Sections
+      tags:
+      - Cost - ITP Handover
+      x-min-permissions: isProjectMember
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/line-items/claim:
     get:
       operationId: v2_getCostClaimLineItems
