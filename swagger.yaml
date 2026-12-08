@@ -90002,6 +90002,115 @@ paths:
       summary: Get submittal distributions for multiple documents
       tags:
       - submittal-distributions
+  /v2/workspaces/{workspaceId}/projects/{projectId}/submittals/portal:
+    get:
+      operationId: v2_listPortalSubmittals
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: Successful Response
+          schema:
+            properties:
+              company_name:
+                type: string
+              results:
+                items:
+                  properties:
+                    id:
+                      type: string
+                    issued_at:
+                      format: date-time
+                      type: string
+                    name:
+                      type: string
+                    responder_name:
+                      type: string
+                    responder_relation:
+                      enum:
+                      - you
+                      - your_company
+                      - another_company
+                      type: string
+                    response_due_date:
+                      format: date-time
+                      type: string
+                    resubmitted_from_submittal_id:
+                      type: string
+                    status:
+                      enum:
+                      - issued
+                      - responded
+                      - closed
+                      - voided
+                      type: string
+                    submittal_id:
+                      type: string
+                  type: object
+                type: array
+            type: object
+        403:
+          description: Not a consultant portal account with Submittals access, or
+            no access to the project
+          schema:
+            type: object
+      security:
+      - JWT_v2: []
+      summary: List the packs sent to the caller's company
+      tags:
+      - submittal-consultant-portal
+  /v2/workspaces/{workspaceId}/projects/{projectId}/submittals/portal/{submittal_doc_id}/open:
+    post:
+      operationId: v2_openPortalSubmittal
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: submittal_doc_id
+        required: true
+        type: string
+      responses:
+        200:
+          description: Successful Response
+          schema:
+            properties:
+              can_respond:
+                type: boolean
+              expires_at:
+                format: date-time
+                type: string
+              token:
+                type: string
+              url:
+                type: string
+            type: object
+        403:
+          description: Not a consultant portal account with Submittals access, or
+            no access to the project
+          schema:
+            type: object
+        404:
+          description: Submittal not found
+          schema:
+            type: object
+      security:
+      - JWT_v2: []
+      summary: Open a pack on the reviewer page
+      tags:
+      - submittal-consultant-portal
   /v2/workspaces/{workspaceId}/projects/{projectId}/submittals/{submittal_doc_id}:
     delete:
       operationId: v2_deleteSubmittal
