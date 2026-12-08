@@ -34125,6 +34125,61 @@ paths:
       summary: A permit's Applicable SWMS and its people's licences and SWMS sign-on
       tags:
       - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/project-list/preview:
+    get:
+      operationId: v2_previewDsSiteProjectList
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: stages
+        required: false
+        type: string
+      responses:
+        200:
+          description: The projects listed and hidden under the choice
+        401:
+          description: Unauthorized, or a portal user
+        405:
+          description: Method not allowed
+        500:
+          description: Internal Server Error
+        503:
+          description: The workspace's projects could not be read
+      security:
+      - JWT_v2: []
+      summary: Which projects DS Site's pickers would list under a stage choice
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/project-list/sync:
+    post:
+      operationId: v2_syncDsSiteProjectList
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: The list was rebuilt, or there is no channel to rebuild it
+            in
+        401:
+          description: Unauthorized
+        403:
+          description: The caller is not Deep Space's M2M admin token
+        405:
+          description: Method not allowed
+        500:
+          description: Internal Server Error
+        502:
+          description: The list could not be built or uploaded
+      security:
+      - JWT_v2: []
+      summary: Rebuild the workspace's DS Site project list now
+      tags:
+      - DS Site Admin Integrations
   /v2/workspaces/{workspaceId}/ds-site/report-sources/channel:
     get:
       operationId: v2_getReportSourcesChannel
