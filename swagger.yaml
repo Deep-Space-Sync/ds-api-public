@@ -35638,6 +35638,9 @@ paths:
         required: true
         schema:
           properties:
+            company_name:
+              maxLength: 255
+              type: string
             country:
               enum:
               - Australia
@@ -35657,9 +35660,10 @@ paths:
                 type: object
             type: object
         400:
-          description: Invalid GST number, invalid country, body with neither gst_number
-            nor country, GST number with a company or country that is not New Zealand,
-            or workspace not linked
+          description: Invalid GST number, invalid country, body with none of gst_number,
+            country and company_name, company_name with another field, blank, too
+            long or unchanged company_name, GST number with a company or country that
+            is not New Zealand, or workspace not linked
         401:
           description: Unauthorized
         403:
@@ -35668,12 +35672,13 @@ paths:
           description: Company not found, or not in this workspace's directory
         409:
           description: The company's country is already set (or its business number
-            is verified), or the country could not be set because of a conflicting
-            company
+            is verified), the country could not be set because of a conflicting company,
+            or (company_name) another workspace also uses the company or it has its
+            own Deep Space workspace
       security:
       - JWT_v2: []
       summary: Set, Change or Clear a Directory Company GST Number; Set Its Country
-        Once (V2)
+        Once; Correct Its Name (V2)
       tags:
       - Global Company Directory V2
   /v2/workspaces/{workspaceId}/global-companies-directory/{globalCompanyId}/profile:
