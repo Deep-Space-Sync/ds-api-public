@@ -9701,6 +9701,72 @@ paths:
       summary: One site briefing and everything that happened to it
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/hazardous-substances:
+    get:
+      operationId: v2_portalV2GetSiteHazardousSubstances
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - not the builder's own staff; or reason "role" (the
+            role cannot view the register) or "not_released" (not rolled out to the
+            caller yet)
+        404:
+          description: The project does not exist in this workspace, or is archived
+        500:
+          description: Internal Server Error
+        503:
+          description: DS Site, or the caller's role, could not be read
+      security:
+      - JWT_v2: []
+      summary: The site's hazardous substances list, for a phone
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/hazardous-substances/entries/{entryId}/sds:
+    get:
+      operationId: v2_portalV2GetHazardousSubstanceSds
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: entryId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - as for the list
+        404:
+          description: The project, or the entry on its list, does not exist
+        500:
+          description: Internal Server Error
+        503:
+          description: DS Site, or the caller's role, could not be read
+      security:
+      - JWT_v2: []
+      summary: One hazardous substance entry's SDS file, for the phone list
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/hazardous-substances/form:
     post:
       operationId: v2_portalV2EnsureHazardousSubstanceForm
