@@ -9733,6 +9733,89 @@ paths:
       summary: The site's hazardous substances list, for a phone
       tags:
       - PortalApi
+  ? /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/hazardous-substances/entries/{entryId}/replacement
+  : get:
+      operationId: v2_portalV2GetHazardousSubstanceReplacement
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: entryId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - reason "not_released" (not rolled out in this workspace),
+            "not_yours" (not the filer, the company or the builder's staff) or "role"
+            (builder staff whose role cannot edit the register)
+        404:
+          description: The project, or the entry on it, does not exist
+        500:
+          description: Internal Server Error
+        503:
+          description: DS Site, or the caller's role or company, could not be read
+      security:
+      - JWT_v2: []
+      summary: One hazardous substance entry, for the page that replaces its SDS
+      tags:
+      - PortalApi
+    post:
+      consumes:
+      - multipart/form-data
+      operationId: v2_portalV2ReplaceHazardousSubstanceSds
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: entryId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: Replaced
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - as for the GET
+        404:
+          description: The project, or the entry on it, does not exist
+        409:
+          description: The entry is removed from site, is not a substance, or DS Site
+            will not let Deep Space change it; nothing was written
+        413:
+          description: The file is over 20 MB
+        415:
+          description: The file is not a PDF
+        422:
+          description: No file, or the issue date is missing, not a date, after today
+            or already expired
+        500:
+          description: Internal Server Error
+        502:
+          description: DS Site refused the new SDS; nothing was changed
+        503:
+          description: DS Site, or the caller's role or company, could not be read
+      security:
+      - JWT_v2: []
+      summary: Replace a hazardous substance entry's SDS
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/hazardous-substances/entries/{entryId}/sds:
     get:
       operationId: v2_portalV2GetHazardousSubstanceSds
