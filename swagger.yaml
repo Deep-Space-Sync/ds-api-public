@@ -34513,6 +34513,90 @@ paths:
         access"
       tags:
       - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/sssp/submissions/{submissionId}/request-approval:
+    post:
+      operationId: v2_requestSsspApproval
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: submissionId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          type: object
+      responses:
+        200:
+          description: The approval was started, or why it was not
+        400:
+          description: The submission id is not a positive integer
+        401:
+          description: Unauthorized
+        403:
+          description: The caller is not Deep Space's M2M admin token
+        404:
+          description: No such submission
+        422:
+          description: The submission's project carries no project id
+        500:
+          description: Internal Server Error
+        502:
+          description: DS Site, Firestore or the approval engine failed
+      security:
+      - JWT_v2: []
+      summary: Start the approval of an SSSP submitted in DS Site
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/sssp/submissions/{submissionId}/status:
+    patch:
+      operationId: v2_updateSsspStatus
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: submissionId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            status:
+              type: string
+          required:
+          - status
+          type: object
+      responses:
+        200:
+          description: Status written
+        400:
+          description: No status, a status the form does not offer, or a submission
+            id that is not a positive integer
+        401:
+          description: Unauthorized
+        404:
+          description: No such submission
+        409:
+          description: The SSSP form has no status field
+        422:
+          description: The submission's form is not marked "Reviewed as SSSP"
+        500:
+          description: Internal Server Error
+        502:
+          description: DS Site failed, or the forms marked SSSP could not be read
+      security:
+      - JWT_v2: []
+      summary: Set an SSSP's DS Site status
+      tags:
+      - DS Site Admin Integrations
   /v2/workspaces/{workspaceId}/ds-site/submissions/{submissionId}/archived:
     post:
       operationId: v2_archivedDsSiteSubmission
@@ -106724,6 +106808,10 @@ paths:
             is_active:
               example: false
               type: boolean
+            review_as:
+              example: sssp
+              type: string
+              x-nullable: true
           type: object
       responses:
         200:
