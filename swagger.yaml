@@ -66243,6 +66243,34 @@ paths:
       - Cost - Forecasts
       x-ds-test-enabled: true
       x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/handover-requirements:
+    get:
+      operationId: v2_getCostHandoverRequirements
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: The project's requirements and summary
+        400:
+          description: Bad request
+        401:
+          description: Unauthorized
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: List every handover requirement on a project's subcontracts and purchase
+        orders
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/head-contract-bank-guarantees:
     get:
       operationId: v2_getHeadContractBankGuarantees
@@ -71645,6 +71673,297 @@ paths:
       security:
       - JWT_v2: []
       summary: Close out a purchase order's remaining balance, line by line
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/orders/purchase/{costOrderId}/requirements:
+    get:
+      operationId: v2_listCostPurchaseOrderRequirements
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costOrderId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Requirements and summary
+        403:
+          description: Access denied
+        404:
+          description: Purchase order not found
+      security:
+      - JWT_v2: []
+      summary: List a purchase order's handover requirements
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
+    post:
+      operationId: v2_addCostPurchaseOrderRequirement
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            clause_ref:
+              type: string
+            evidence_source:
+              enum:
+              - upload
+              - ds_site_form
+              - portal
+              type: string
+            expiry_date:
+              format: date
+              type: string
+            name:
+              type: string
+            po_line_ids:
+              items:
+                type: string
+              type: array
+            required_before:
+              enum:
+              - first_payment
+              - every_payment
+              - before_claiming_linked_line
+              - at_completion_of_linked_line
+              type: string
+            spec_section:
+              type: string
+            stage:
+              type: string
+            type:
+              enum:
+              - warranty
+              - certification
+              - swms
+              - insurance
+              - om_manual
+              - other
+              type: string
+            warranty_period_months:
+              type: integer
+          required:
+          - name
+          - required_before
+          type: object
+      responses:
+        200:
+          description: Requirements and summary
+        400:
+          description: Invalid payload, e.g. a subcontract-only due point or an unknown
+            PO line
+        403:
+          description: Access denied
+        404:
+          description: Purchase order not found
+      security:
+      - JWT_v2: []
+      summary: Add a handover requirement to a purchase order
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/orders/purchase/{costOrderId}/requirements/{requirementId}:
+    delete:
+      operationId: v2_removeCostPurchaseOrderRequirement
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costOrderId
+        required: true
+        type: string
+      - in: path
+        name: requirementId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Requirements and summary
+        403:
+          description: Access denied
+        404:
+          description: Purchase order or requirement not found
+      security:
+      - JWT_v2: []
+      summary: Remove a handover requirement from a purchase order
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
+    patch:
+      operationId: v2_updateCostPurchaseOrderRequirement
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costOrderId
+        required: true
+        type: string
+      - in: path
+        name: requirementId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            clause_ref:
+              type: string
+            evidence_source:
+              enum:
+              - upload
+              - ds_site_form
+              - portal
+              type: string
+            expiry_date:
+              format: date
+              type: string
+            name:
+              type: string
+            po_line_ids:
+              items:
+                type: string
+              type: array
+            required_before:
+              enum:
+              - first_payment
+              - every_payment
+              - before_claiming_linked_line
+              - at_completion_of_linked_line
+              type: string
+            spec_section:
+              type: string
+            stage:
+              type: string
+            type:
+              enum:
+              - warranty
+              - certification
+              - swms
+              - insurance
+              - om_manual
+              - other
+              type: string
+            warranty_period_months:
+              type: integer
+          type: object
+      responses:
+        200:
+          description: Requirements and summary
+        400:
+          description: Invalid payload
+        403:
+          description: Access denied
+        404:
+          description: Purchase order or requirement not found
+        409:
+          description: Requirement is not outstanding
+      security:
+      - JWT_v2: []
+      summary: Edit an outstanding handover requirement on a purchase order
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/orders/purchase/{costOrderId}/requirements/{requirementId}/{action}:
+    post:
+      operationId: v2_actionCostPurchaseOrderRequirement
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costOrderId
+        required: true
+        type: string
+      - in: path
+        name: requirementId
+        required: true
+        type: string
+      - enum:
+        - receive
+        - approve
+        - waive
+        - reopen
+        - request-changes
+        - retry-handover
+        in: path
+        name: action
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            cde_id:
+              type: string
+            comment:
+              type: string
+            display_file_name:
+              type: string
+            document_series_id:
+              type: string
+            file_type:
+              type: string
+            note:
+              type: string
+            reason:
+              type: string
+          type: object
+      responses:
+        200:
+          description: Requirements and summary
+        400:
+          description: Invalid payload, e.g. waive without a reason
+        403:
+          description: Access denied
+        404:
+          description: Purchase order or requirement not found
+        409:
+          description: Action not allowed in the requirement's current status
+      security:
+      - JWT_v2: []
+      summary: Receive, approve, request changes on, waive or reopen a purchase order
+        requirement
       tags:
       - Cost
       x-min-permissions: isCostUser
