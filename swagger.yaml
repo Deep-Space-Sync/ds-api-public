@@ -44734,6 +44734,36 @@ paths:
         config setup
       tags:
       - External Integrations
+  /v2/workspaces/{workspaceId}/integrations/{integrationId}/project-tracking/archive:
+    post:
+      operationId: v2_postWorkspaceIntegrationProjectTrackingArchive
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: integrationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Successful response
+        400:
+          description: Bad request
+        401:
+          description: Unauthorized
+        409:
+          description: Conflict
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: "DEL-673 \u2014 archive the Xero tracking option Horizon created for\
+        \ one project"
+      tags:
+      - External Integrations
+      x-min-permissions: isRevitUser
   /v2/workspaces/{workspaceId}/integrations/{integrationId}/project-tracking/backfill:
     post:
       operationId: v2_postWorkspaceIntegrationProjectTrackingBackfill
