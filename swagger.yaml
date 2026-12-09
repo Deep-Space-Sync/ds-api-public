@@ -2914,6 +2914,57 @@ paths:
         ABR/NZBN registry
       tags:
       - Global Company Directory
+  /v2/global-companies/shared-contact/sweep:
+    post:
+      operationId: v2_sweepGlobalCompanySharedContacts
+      responses:
+        200:
+          description: Sweep result
+          schema:
+            properties:
+              data:
+                properties:
+                  count:
+                    type: number
+                  rows:
+                    items:
+                      properties:
+                        company_id:
+                          type: number
+                        company_name:
+                          type: string
+                        email:
+                          type: string
+                        has_phone:
+                          type: boolean
+                        linked_workspaces:
+                          items:
+                            type: object
+                          type: array
+                        staff_companies:
+                          items:
+                            type: object
+                          type: array
+                        tax_id:
+                          type: number
+                      type: object
+                    type: array
+                  withheld_total:
+                    type: number
+                type: object
+              message:
+                type: string
+            type: object
+        403:
+          description: Forbidden - Requires cs-admin or admin scope
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: CS Hub - list shared directory contacts that are another organisation's
+        user and are linked to other workspaces
+      tags:
+      - Global Company Directory
   /v2/global-companies/trade-categories:
     get:
       operationId: v2_getAllTradeCategories
@@ -4228,6 +4279,66 @@ paths:
       - JWT_v2: []
       summary: CS Hub pre-rename check - current names, registry-verified name and
         referencing workspaces
+      tags:
+      - Global Company Directory
+  /v2/global-companies/{globalCompanyId}/shared-contact/clear:
+    post:
+      operationId: v2_clearGlobalCompanySharedContact
+      parameters:
+      - in: path
+        name: globalCompanyId
+        required: true
+        type: number
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            expected_email:
+              type: string
+              x-nullable: true
+            reason:
+              maxLength: 500
+              minLength: 3
+              type: string
+          required:
+          - reason
+          type: object
+      responses:
+        200:
+          description: Cleared
+          schema:
+            properties:
+              data:
+                properties:
+                  id_global_company_directory:
+                    type: number
+                  main_contact_email:
+                    type: string
+                  main_contact_phone:
+                    type: string
+                  old_email:
+                    type: string
+                  old_phone:
+                    type: string
+                type: object
+              message:
+                type: string
+            type: object
+        400:
+          description: Bad request body
+        403:
+          description: Forbidden - Requires cs-admin or admin scope
+        404:
+          description: Global company not found
+        409:
+          description: The stored email no longer matches expected_email
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: CS Hub - clear a company's shared directory contact (email and phone
+        together, audited)
       tags:
       - Global Company Directory
   /v2/global-companies/{globalCompanyId}/users:
