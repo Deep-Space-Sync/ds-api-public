@@ -94116,6 +94116,31 @@ paths:
       summary: Get WIP summary metrics for workspace
       tags:
       - Reports
+  /v2/workspaces/{workspaceId}/reports/wip/unapproved-costs:
+    get:
+      operationId: v2_getWipUnapprovedCosts
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: period
+        required: true
+        type: string
+      responses:
+        200:
+          description: period, count, total_ex_gst and projects (project_id, count,
+            total_ex_gst, items)
+        400:
+          description: Invalid period
+        403:
+          description: VIEW is not enabled for this reporting feature
+      security:
+      - JWT_v2: []
+      summary: Costs dated in a period that are not approved yet
+      tags:
+      - Reports
   /v2/workspaces/{workspaceId}/resources:
     get:
       operationId: v2_getWorkspaceResources
