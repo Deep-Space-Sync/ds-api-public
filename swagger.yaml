@@ -46207,6 +46207,658 @@ paths:
       summary: Linked workspaces (read-only, workspace-facing)
       tags:
       - Workspace Groups
+  /v2/workspaces/{workspaceId}/maintenance/defects:
+    get:
+      operationId: v2_listMaintenanceDefects
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: List defects
+      tags:
+      - Maintenance Planner
+    post:
+      operationId: v2_createMaintenanceDefect
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        201:
+          description: Created
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Raise a defect
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/defects/{defectId}:
+    get:
+      operationId: v2_getMaintenanceDefect
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: defectId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Get a defect
+      tags:
+      - Maintenance Planner
+    patch:
+      operationId: v2_updateMaintenanceDefect
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: defectId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Change a defect
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/defects/{defectId}/status:
+    post:
+      operationId: v2_moveMaintenanceDefect
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: defectId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Move a defect to another status
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders:
+    post:
+      operationId: v2_createMaintenanceWorkOrder
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        201:
+          description: Created
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Raise a reactive or warranty work order
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/reminders/run:
+    post:
+      operationId: v2_runMaintenanceWorkOrderReminders
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Send today's work order reminders
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}:
+    patch:
+      operationId: v2_updateMaintenanceWorkOrder
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Change a work order
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/activity:
+    get:
+      operationId: v2_listMaintenanceWorkOrderActivity
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: A work order's activity log
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/booking:
+    delete:
+      operationId: v2_unbookMaintenanceWorkOrder
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Remove a work order's booking
+      tags:
+      - Maintenance Planner
+    put:
+      operationId: v2_bookMaintenanceWorkOrder
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Book a work order
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/booking/response:
+    post:
+      operationId: v2_respondMaintenanceWorkOrderBooking
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Record the answer to a booking
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/cost:
+    get:
+      operationId: v2_getMaintenanceWorkOrderCost
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: A work order's cost so far
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/notice:
+    get:
+      operationId: v2_previewMaintenanceWorkOrderNotice
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Preview the client notice
+      tags:
+      - Maintenance Planner
+    post:
+      operationId: v2_sendMaintenanceWorkOrderNotice
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Send the client notice
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/purchase-order:
+    post:
+      operationId: v2_raiseMaintenanceWorkOrderPurchaseOrder
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        201:
+          description: Created
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+        502:
+          description: Bad Gateway
+      security:
+      - JWT_v2: []
+      summary: Raise the work order's purchase order
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/status:
+    post:
+      operationId: v2_moveMaintenanceWorkOrder
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Move a work order to another status
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/visits/{visitId}:
+    delete:
+      operationId: v2_deleteMaintenanceWorkOrderVisit
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: path
+        name: visitId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Remove a visit
+      tags:
+      - Maintenance Planner
+    put:
+      operationId: v2_putMaintenanceWorkOrderVisit
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: path
+        name: visitId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Record a visit
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/markups:
     get:
       operationId: v2_getWorkspaceMarkups
