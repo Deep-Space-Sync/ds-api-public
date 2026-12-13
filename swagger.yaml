@@ -14574,6 +14574,32 @@ paths:
       summary: Download a sketch file via public token
       tags:
       - public-access
+  /v2/usage/events:
+    post:
+      operationId: v2_recordUsageEvents
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            events:
+              items:
+                type: object
+              type: array
+          type: object
+      responses:
+        204:
+          description: Batch accepted
+        401:
+          description: Unauthorized
+        422:
+          description: Validation Error
+      security:
+      - JWT_v2: []
+      summary: Record usage events
+      tags:
+      - Usage Events
   /v2/users:
     post:
       operationId: v2_postOutsetauser
