@@ -109826,6 +109826,10 @@ paths:
         required: true
         schema:
           properties:
+            confirm_xero:
+              type: boolean
+            dry_run:
+              type: boolean
             mode:
               enum:
               - invoice_only
