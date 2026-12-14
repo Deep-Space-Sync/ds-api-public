@@ -46571,6 +46571,11 @@ paths:
         name: workOrderId
         required: true
         type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          type: object
       responses:
         200:
           description: OK
