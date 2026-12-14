@@ -75031,11 +75031,22 @@ paths:
         name: provisionalSumId
         required: true
         type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            confirm_contract_sum_increase:
+              type: boolean
+          type: object
       responses:
         200:
           description: Provisional sum attached
         401:
           description: Unauthorized
+        409:
+          description: A line needs its contract line chosen
+          or the approval adds to the contract sum and must be confirmed: null
         500:
           description: Internal Server Error
       security:
