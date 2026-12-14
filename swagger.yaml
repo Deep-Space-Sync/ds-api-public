@@ -15876,6 +15876,63 @@ paths:
       summary: Update workspace admin settings
       tags:
       - Info
+  /v2/workspaces/public/cost/public/record-tokens/{token}:
+    get:
+      operationId: v2_getPublicRecordToken
+      parameters:
+      - in: path
+        name: token
+        required: true
+        type: string
+      responses:
+        200:
+          description: What the page shows
+        403:
+          description: Invalid or revoked link
+      summary: Recipient page for a tracked claim / invoice / payment schedule (token)
+      tags:
+      - Cost
+  /v2/workspaces/public/cost/public/record-tokens/{token}/download:
+    post:
+      operationId: v2_postPublicRecordTokenDownload
+      parameters:
+      - in: path
+        name: token
+        required: true
+        type: string
+      responses:
+        200:
+          description: A short-lived download link
+        403:
+          description: Invalid or revoked link
+        404:
+          description: Document no longer available
+      summary: Signed download link for the document, logged as Downloaded (token)
+      tags:
+      - Cost
+  /v2/workspaces/public/cost/public/record-tokens/{token}/events:
+    post:
+      operationId: v2_postPublicRecordTokenEvent
+      parameters:
+      - in: path
+        name: token
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          type: object
+      responses:
+        202:
+          description: Accepted; recorded is false when debounced or a preview
+        400:
+          description: Unknown type
+        403:
+          description: Invalid or revoked link
+      summary: Record that the recipient viewed the document (token)
+      tags:
+      - Cost
   /v2/workspaces/public/cost/public/tender-tokens/{token}:
     get:
       operationId: v2_getPublicTenderPortal
@@ -68352,6 +68409,35 @@ paths:
       summary: Edit Head Contract Invoice By Id
       tags:
       - Cost
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/head-contract-invoices/{invoiceId}/activity:
+    get:
+      operationId: v2_getHeadContractInvoiceActivity
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: invoiceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Activity entries, newest first
+        401:
+          description: Unauthorized
+        404:
+          description: Invoice not found
+      security:
+      - JWT_v2: []
+      summary: Get Head Contract Invoice Activity
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/head-contract-invoices/{invoiceId}/change-status:
     patch:
       operationId: v2_patchHeadContractInvoiceStatus
@@ -76887,6 +76973,73 @@ paths:
       tags:
       - Cost
       x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/record-deliveries/summary:
+    post:
+      operationId: v2_postRecordDeliverySummary
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: body
+        name: body
+        required: false
+        schema:
+          type: object
+      responses:
+        200:
+          description:
+            record_id:
+              recipient_count: null
+              status: null
+              status_at: null
+        400:
+          description: Bad request
+        401:
+          description: Unauthorized
+      security:
+      - JWT_v2: []
+      summary: Delivery status of many records (register chips)
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/record-deliveries/{recordType}/{recordId}:
+    get:
+      operationId: v2_getRecordDelivery
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: recordType
+        required: true
+        type: string
+      - in: path
+        name: recordId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Recipients, events and the last send
+        400:
+          description: Unknown record type
+        401:
+          description: Unauthorized
+      security:
+      - JWT_v2: []
+      summary: Delivery table and events for one tracked record
+      tags:
+      - Cost
       x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/retentions:
     get:
