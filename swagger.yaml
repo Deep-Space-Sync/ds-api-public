@@ -76993,11 +76993,7 @@ paths:
           type: object
       responses:
         200:
-          description:
-            record_id:
-              recipient_count: null
-              status: null
-              status_at: null
+          description: Map of record id to its status, status_at and recipient_count
         400:
           description: Bad request
         401:
