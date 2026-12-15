@@ -84738,6 +84738,8 @@ paths:
             entity_type:
               example: PO
               type: string
+            submitter_shortcuts:
+              type: boolean
             workflow:
               properties:
                 name:
