@@ -46429,6 +46429,61 @@ paths:
       summary: Move a defect to another status
       tags:
       - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/ds-site/kit:
+    get:
+      operationId: v2_getMaintenanceDsSiteKit
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: The Maintenance Planner DS Site kit's last check
+      tags:
+      - Maintenance Planner
+    post:
+      operationId: v2_runMaintenanceDsSiteKit
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Check and repair the Maintenance Planner DS Site kit now
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/work-orders:
     post:
       operationId: v2_createMaintenanceWorkOrder
