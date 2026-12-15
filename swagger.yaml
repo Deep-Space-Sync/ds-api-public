@@ -110813,6 +110813,174 @@ paths:
       summary: Submit a supplier invoice for approval
       tags:
       - InvoiceReconciliation
+  /v2/workspaces/{workspace_id}/invoice-reconciliation/statement-reconciliations:
+    get:
+      operationId: v2_listStatementReconciliations
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: query
+        name: supplier_company_id
+        required: false
+        type: string
+      - in: query
+        name: email_id
+        required: false
+        type: string
+      - default: 100
+        in: query
+        name: limit
+        required: false
+        type: integer
+      responses:
+        200:
+          description: Statement reconciliation summaries
+          schema:
+            properties:
+              data:
+                items:
+                  type: object
+                type: array
+              status:
+                type: string
+            type: object
+        403:
+          description: Unauthorized - workspace access required
+      security:
+      - JWT_v2: []
+      summary: List supplier statement reconciliations
+      tags:
+      - InvoiceReconciliation
+    post:
+      consumes:
+      - multipart/form-data
+      - application/json
+      operationId: v2_createStatementReconciliation
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: The statement reconciliation (status checked, needs_supplier
+            or failed)
+          schema:
+            type: object
+        400:
+          description: No file / email, or a file KAI cannot read
+        403:
+          description: Unauthorized - workspace access required
+        404:
+          description: Email or attachment not found
+      security:
+      - JWT_v2: []
+      summary: Check a supplier statement against the AP Register
+      tags:
+      - InvoiceReconciliation
+  /v2/workspaces/{workspace_id}/invoice-reconciliation/statement-reconciliations/{reconciliation_id}:
+    get:
+      operationId: v2_getStatementReconciliation
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: path
+        name: reconciliation_id
+        required: true
+        type: string
+      responses:
+        200:
+          description: Statement reconciliation
+          schema:
+            type: object
+        403:
+          description: Unauthorized - workspace access required
+        404:
+          description: Not found
+      security:
+      - JWT_v2: []
+      summary: Get one supplier statement reconciliation
+      tags:
+      - InvoiceReconciliation
+  /v2/workspaces/{workspace_id}/invoice-reconciliation/statement-reconciliations/{reconciliation_id}/mark-reconciled:
+    post:
+      operationId: v2_markStatementReconciled
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: path
+        name: reconciliation_id
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            note:
+              type: string
+          type: object
+      responses:
+        200:
+          description: Statement reconciliation
+          schema:
+            type: object
+        404:
+          description: Not found
+        409:
+          description: Already reconciled, or not checked against a supplier yet
+      security:
+      - JWT_v2: []
+      summary: Mark a supplier statement reconciled
+      tags:
+      - InvoiceReconciliation
+  /v2/workspaces/{workspace_id}/invoice-reconciliation/statement-reconciliations/{reconciliation_id}/recheck:
+    post:
+      operationId: v2_recheckStatementReconciliation
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: path
+        name: reconciliation_id
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            supplier_company_id:
+              type: string
+          type: object
+      responses:
+        200:
+          description: Statement reconciliation
+          schema:
+            type: object
+        400:
+          description: Supplier not in the Company Directory
+        404:
+          description: Not found
+        409:
+          description: Already reconciled, or the statement could not be read
+      security:
+      - JWT_v2: []
+      summary: Match a statement again (optionally against a chosen supplier)
+      tags:
+      - InvoiceReconciliation
 schemes:
 - https
 securityDefinitions:
