@@ -62368,7 +62368,7 @@ paths:
         required: false
         schema:
           properties:
-            reason:
+            without_forecast_reason:
               type: string
           type: object
       responses:
@@ -62378,7 +62378,8 @@ paths:
         403:
           description: Not a workspace manager or admin
         409:
-          description: Already closed, or the following period is already closed
+          description: Not closed, and why (not ended, forecast still in draft or
+            review, months out of order, already closed)
       security:
       - JWT_v2: []
       summary: Close a Commercial Period for a Project
@@ -66144,6 +66145,55 @@ paths:
       - Cost - Forecast Monthly
       x-ds-test-enabled: true
       x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/forecast-monthly/approval-complete:
+    post:
+      operationId: v2_completeCostForecastMonthlyApproval
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: forecastId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            actor_user_email:
+              type: string
+            actor_user_id:
+              type: string
+            approval_completed_by_engine:
+              type: boolean
+            approval_id:
+              type: string
+            comment:
+              type: string
+            status:
+              type: string
+          required:
+          - status
+          - approval_completed_by_engine
+          type: object
+      responses:
+        200:
+          description: Recorded; an approval also approves the forecast
+        409:
+          description: The engine's own record does not match
+      security:
+      - JWT_v2: []
+      summary: Approval Engine Callback for a Monthly Forecast
+      tags:
+      - Cost - Forecast Monthly
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/forecast-monthly/approve:
     post:
       operationId: v2_approveCostForecastMonthly
@@ -66175,7 +66225,12 @@ paths:
           type: object
       responses:
         200:
-          description: Forecast approved, snapshot created, budget register updated
+          description: Forecast approved, snapshot created, budget register updated.
+            The month stays open until it is closed on the WIP report (COM-1748).
+        409:
+          description: The month has not ended (PERIOD_NOT_ENDED) or is closed (PERIOD_CLOSED),
+            the forecast is with its approvers (FORECAST_IN_REVIEW), or the workspace
+            approves forecasts through Delegation of Authority (requires_approval)
       security:
       - JWT_v2: []
       summary: Approve Monthly Forecast
@@ -66250,6 +66305,82 @@ paths:
       - Cost - Forecast Monthly
       x-ds-test-enabled: true
       x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/forecast-monthly/prior-corrections:
+    delete:
+      operationId: v2_removeCostForecastMonthlyPriorCorrection
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: forecastId
+        required: true
+        type: string
+      - in: query
+        name: correctionId
+        required: true
+        type: string
+      responses:
+        200:
+          description: The updated draft
+      security:
+      - JWT_v2: []
+      summary: Remove a Correction of an Earlier Month
+      tags:
+      - Cost - Forecast Monthly
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+    post:
+      operationId: v2_addCostForecastMonthlyPriorCorrection
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: forecastId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            amount:
+              type: number
+            cost_code:
+              type: string
+            reason:
+              type: string
+            source_period:
+              type: string
+          required:
+          - cost_code
+          - source_period
+          - amount
+          - reason
+          type: object
+      responses:
+        201:
+          description: The updated draft
+        409:
+          description: Locked, or the earlier month is still open
+      security:
+      - JWT_v2: []
+      summary: Correct an Earlier Month in This Draft
+      tags:
+      - Cost - Forecast Monthly
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/forecast-monthly/refresh:
     post:
       operationId: v2_refreshCostForecastMonthly
@@ -66273,6 +66404,115 @@ paths:
       security:
       - JWT_v2: []
       summary: Refresh Forecast from Budget Register
+      tags:
+      - Cost - Forecast Monthly
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/forecast-monthly/revert-to-draft:
+    get:
+      operationId: v2_getCostForecastMonthlyRevertEligibility
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: forecastId
+        required: true
+        type: string
+      responses:
+        200:
+          description: can_revert, can_force and blockers_detail
+      security:
+      - JWT_v2: []
+      summary: Check Whether an Approved Monthly Forecast Can Be Reverted
+      tags:
+      - Cost - Forecast Monthly
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+    post:
+      operationId: v2_revertCostForecastMonthly
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: forecastId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            force:
+              type: boolean
+            reason:
+              type: string
+          required:
+          - reason
+          type: object
+      responses:
+        200:
+          description: The forecast is a draft again
+        403:
+          description: Not a workspace manager
+        409:
+          description: Blocked, with blockers_detail
+      security:
+      - JWT_v2: []
+      summary: Revert an Approved Monthly Forecast to Draft
+      tags:
+      - Cost - Forecast Monthly
+      x-ds-test-enabled: true
+      x-min-permissions: isWorkspaceManager
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/forecast-monthly/submit-for-approval:
+    post:
+      operationId: v2_submitCostForecastMonthlyForApproval
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: forecastId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            assumptions:
+              type: string
+            distribution_mode:
+              type: string
+          type: object
+      responses:
+        201:
+          description: Submitted, with the approval instance
+        409:
+          description: The month has not ended or is closed, or the forecast is already
+            in review
+        502:
+          description: The approval engine refused or could not be reached; the draft
+            is unlocked again
+      security:
+      - JWT_v2: []
+      summary: Submit a Monthly Forecast for Approval
       tags:
       - Cost - Forecast Monthly
       x-ds-test-enabled: true
@@ -94747,8 +94987,6 @@ paths:
               type: string
             actor_name:
               type: string
-            forecast_overrides:
-              type: object
             period:
               pattern: ^\d{4}-\d{2}$
               type: string
@@ -94761,9 +94999,10 @@ paths:
             source:
               enum:
               - wip_close_period
-              - forecast_approve
               - manual
               type: string
+            without_forecast:
+              type: object
           required:
           - period
           type: object
@@ -94771,10 +95010,37 @@ paths:
         200:
           description: saved / failed / open_projects / skipped per project
         403:
-          description: Closing a period needs create or edit on the reporting feature
+          description: The role lacks Commercial / Close commercial period
+        409:
+          description: The month has not ended (PERIOD_NOT_ENDED)
       security:
       - JWT_v2: []
       summary: Close a commercial period on the WIP report (replaces Save WIP position)
+      tags:
+      - Reports
+  /v2/workspaces/{workspaceId}/reports/wip/close-preview:
+    get:
+      operationId: v2_getWipClosePreview
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: period
+        required: true
+        type: string
+      responses:
+        200:
+          description: period, ended, can_close and projects (project_id, forecast_state,
+            basis, status, close_period_first)
+        400:
+          description: Invalid period
+        403:
+          description: VIEW is not enabled for this reporting feature
+      security:
+      - JWT_v2: []
+      summary: What closing a month would do with each project
       tags:
       - Reports
   /v2/workspaces/{workspaceId}/reports/wip/period-activity:
