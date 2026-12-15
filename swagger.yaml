@@ -98683,6 +98683,155 @@ paths:
       summary: Resend invite email to user in workspace
       tags:
       - Users
+  /v2/workspaces/{workspaceId}/users/{userId}/email:
+    put:
+      operationId: v2_putUserSignInEmail
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: userId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            email:
+              type: string
+          required:
+          - email
+          type: object
+      responses:
+        200:
+          description: Changed (code CHANGED) or already that address (code UNCHANGED,
+            nothing written)
+          schema:
+            properties:
+              code:
+                enum:
+                - CHANGED
+                - UNCHANGED
+                type: string
+              email:
+                type: string
+              kinde_id:
+                type: string
+              old_email:
+                type: string
+              steps:
+                additionalProperties:
+                  type: string
+                type: object
+              warnings:
+                items:
+                  type: string
+                type: array
+            type: object
+        400:
+          description: INVALID_EMAIL
+        401:
+          description: Unauthorized
+        403:
+          description: NO_PERMISSION | CALLER_NOT_HOME_USER | TARGET_NOT_HOME_USER
+        404:
+          description: USER_NOT_FOUND
+        409:
+          description: EMAIL_IN_USE | SSO_USER
+        502:
+          description: KINDE_ERROR (nothing was changed)
+      security:
+      - JWT_v2: []
+      summary: Change a user's sign-in email
+      tags:
+      - Users
+  /v2/workspaces/{workspaceId}/users/{userId}/email-change-eligibility:
+    get:
+      operationId: v2_getUserSignInEmailEligibility
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: userId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Eligibility
+          schema:
+            properties:
+              can_change:
+                type: boolean
+              is_self:
+                type: boolean
+              message:
+                type: string
+              reason:
+                type: string
+            type: object
+        401:
+          description: Unauthorized
+        404:
+          description: USER_NOT_FOUND
+        502:
+          description: KINDE_ERROR
+      security:
+      - JWT_v2: []
+      summary: Whether the caller may change this user's sign-in email
+      tags:
+      - Users
+  /v2/workspaces/{workspaceId}/users/{userId}/email/propagate:
+    post:
+      operationId: v2_postUserSignInEmailPropagate
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: userId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Ran (code PROPAGATED); per-step results in `steps`
+          schema:
+            properties:
+              code:
+                enum:
+                - PROPAGATED
+                type: string
+              email:
+                type: string
+              kinde_id:
+                type: string
+              steps:
+                additionalProperties:
+                  type: string
+                type: object
+              warnings:
+                items:
+                  type: string
+                type: array
+            type: object
+        401:
+          description: Unauthorized
+        403:
+          description: NO_PERMISSION | CALLER_NOT_HOME_USER | TARGET_NOT_HOME_USER
+        404:
+          description: USER_NOT_FOUND
+        502:
+          description: KINDE_ERROR
+      security:
+      - JWT_v2: []
+      summary: Repeat the Horizon half of a sign-in email change
+      tags:
+      - Users
   /v2/workspaces/{workspaceId}/users/{userId}/kinde-suspension:
     put:
       operationId: v2_putUserKindeSuspension
