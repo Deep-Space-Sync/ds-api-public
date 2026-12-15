@@ -98799,6 +98799,7 @@ paths:
           description: Unauthorized
         403:
           description: NO_PERMISSION | CALLER_NOT_HOME_USER | TARGET_NOT_HOME_USER
+            | TARGET_EMAIL_VERIFIED | TARGET_IN_OTHER_WORKSPACES
         404:
           description: USER_NOT_FOUND
         409:
