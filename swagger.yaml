@@ -63040,6 +63040,14 @@ paths:
               type: string
             signed_contract_pack:
               type: integer
+            sov_group_order:
+              items:
+                type: string
+              type: array
+            sov_order:
+              items:
+                type: string
+              type: array
             sov_source:
               enum:
               - generate_from_budget
