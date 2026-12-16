@@ -9260,7 +9260,8 @@ paths:
         500:
           description: Internal Server Error
         503:
-          description: Whether SWMS sign-on is switched on could not be read
+          description: Whether the workspace is connected to DS Site could not be
+            read
       security:
       - JWT_v2: []
       summary: SWMS statement link, sign-on form, documents and the company's statements
@@ -9296,7 +9297,8 @@ paths:
         500:
           description: Internal Server Error
         503:
-          description: Whether SWMS sign-on is switched on could not be read
+          description: Whether the workspace is connected to DS Site could not be
+            read
       security:
       - JWT_v2: []
       summary: Submissions of the company's SWMS sign-on form
@@ -34853,7 +34855,7 @@ paths:
         500:
           description: Internal Server Error
         503:
-          description: Whether SWMS sign-on is switched on could not be read
+          description: DS Site could not be reached; try again shortly
       security:
       - JWT_v2: []
       summary: List the SWMS sign-on forms of one project
@@ -34894,7 +34896,7 @@ paths:
         502:
           description: DS Site or the approval engine failed
         503:
-          description: Whether SWMS sign-on is switched on could not be read
+          description: DS Site could not be reached; try again shortly
       security:
       - JWT_v2: []
       summary: Start the approval of a SWMS statement submitted in DS Site
@@ -34940,7 +34942,7 @@ paths:
         502:
           description: DS Site could not be reached or rejected the change
         503:
-          description: Whether SWMS sign-on is switched on could not be read
+          description: DS Site could not be reached; try again shortly
       security:
       - JWT_v2: []
       summary: Set a SWMS statement's DS Site status, then reconcile its sign-on form
@@ -34982,7 +34984,7 @@ paths:
         502:
           description: DS Site could not be reached or rejected the change
         503:
-          description: Whether SWMS sign-on is switched on could not be read
+          description: DS Site could not be reached; try again shortly
       security:
       - JWT_v2: []
       summary: Reconcile the SWMS sign-on form for one statement submission
