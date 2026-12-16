@@ -109206,6 +109206,8 @@ paths:
                     project_name:
                       type: string
                       x-nullable: true
+                    prompt_payment:
+                      type: boolean
                     reasons:
                       items:
                         properties:
@@ -110149,6 +110151,8 @@ paths:
               type: array
             matched_cost_order_num:
               type: string
+            prompt_payment:
+              type: boolean
             vendor_name:
               type: string
           type: object
@@ -110247,6 +110251,16 @@ paths:
         name: email_id
         required: true
         type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            mode:
+              enum:
+              - match_only
+              type: string
+          type: object
       responses:
         200:
           description: AI processing completed
@@ -110285,6 +110299,15 @@ paths:
                   vendor_name:
                     type: string
                 type: object
+              message:
+                type: string
+              result:
+                enum:
+                - linked
+                - suggested
+                - not_found
+                - changed
+                type: string
               status:
                 example: success
                 type: string
@@ -110457,6 +110480,73 @@ paths:
       security:
       - JWT_v2: []
       summary: Archive or unarchive a single email
+      tags:
+      - InvoiceReconciliation
+  /v2/workspaces/{workspace_id}/invoice-reconciliation/email-inbox/{email_id}/attachments:
+    post:
+      consumes:
+      - multipart/form-data
+      operationId: v2_addInvoiceEmailAttachments
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: path
+        name: email_id
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: string
+      responses:
+        200:
+          description: Files added. `status` is partial, and `message` says which,
+            when a file could not be stored or copied to the linked record.
+        400:
+          description: No files provided or validation failed
+        403:
+          description: Unauthorized
+        404:
+          description: Email not found
+      security:
+      - JWT_v2: []
+      summary: Add files to an AP record
+      tags:
+      - InvoiceReconciliation
+  /v2/workspaces/{workspace_id}/invoice-reconciliation/email-inbox/{email_id}/attachments/{attachment_id}:
+    delete:
+      operationId: v2_removeInvoiceEmailAttachment
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: path
+        name: email_id
+        required: true
+        type: string
+      - in: path
+        name: attachment_id
+        required: true
+        type: string
+      responses:
+        200:
+          description: File removed. data.not_unlinked names linked records where
+            the copy could not be identified.
+        403:
+          description: Unauthorized
+        404:
+          description: Email or file not found
+        409:
+          description: The file is locked. `reason` is record_approved, invoice_file,
+            claim_schedule, only_file or kai_reading; or changed when the record was
+            converted meanwhile.
+      security:
+      - JWT_v2: []
+      summary: Remove a file from an AP record
       tags:
       - InvoiceReconciliation
   /v2/workspaces/{workspace_id}/invoice-reconciliation/email-inbox/{email_id}/change-status:
