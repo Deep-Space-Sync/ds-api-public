@@ -32201,6 +32201,46 @@ paths:
       - Cost
       x-ds-test-enabled: true
       x-min-permissions: isWorkspaceManager
+  /v2/workspaces/{workspaceId}/cost/timesheet-postings/approve-po:
+    post:
+      operationId: v2_approveTimesheetWagesPo
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            po_id:
+              type: string
+          required:
+          - po_id
+          type: object
+      responses:
+        200:
+          description: Approved (or already approved)
+        400:
+          description: Bad request
+        401:
+          description: Unauthorized
+        403:
+          description: Company-wide timesheets or workspace manager permission required
+        404:
+          description: Wages PO not found
+        409:
+          description: Wages PO is not in draft status
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Approve a draft Wages internal PO
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isWorkspaceManager
   /v2/workspaces/{workspaceId}/cost/timesheet-postings/preflight:
     post:
       operationId: v2_preflightTimesheetWorkerWeek
