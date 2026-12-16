@@ -2417,6 +2417,14 @@ paths:
         name: country
         required: false
         type: string
+      - in: query
+        name: shared_only
+        required: false
+        type: boolean
+      - in: query
+        name: after_id
+        required: false
+        type: integer
       responses:
         200:
           description: Successful response
