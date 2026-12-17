@@ -46894,6 +46894,235 @@ paths:
       summary: Check and repair the Maintenance Planner DS Site kit now
       tags:
       - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/portal/documents:
+    get:
+      operationId: v2_listMaintenancePortalDocuments
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: site_id
+        required: false
+        type: string
+      - in: query
+        name: limit
+        required: false
+        type: integer
+      - in: query
+        name: offset
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Portal list reports and maintenance documents
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/portal/quotes:
+    get:
+      operationId: v2_listMaintenancePortalQuotes
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: site_id
+        required: false
+        type: string
+      - in: query
+        name: status
+        required: false
+        type: string
+      - in: query
+        name: limit
+        required: false
+        type: integer
+      - in: query
+        name: offset
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Portal list rectification quotes
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/portal/quotes/{quoteId}:
+    get:
+      operationId: v2_getMaintenancePortalQuote
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Portal read one rectification quote
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/portal/quotes/{quoteId}/respond:
+    post:
+      operationId: v2_respondMaintenancePortalQuote
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Portal approve, decline or question a quote
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/portal/requests:
+    post:
+      operationId: v2_createMaintenancePortalRequest
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: Replay
+        201:
+          description: Created
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Portal submit a reactive service request
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/portal/summary:
+    get:
+      operationId: v2_getMaintenancePortalSummary
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Portal maintenance dashboard summary
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/portal/work-orders/{workOrderId}/feedback:
+    post:
+      operationId: v2_submitMaintenancePortalFeedback
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Portal leave feedback rating on completed visit
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/price-lists/items:
     get:
       operationId: v2_listMaintenanceQuotePriceListItems
@@ -47337,6 +47566,77 @@ paths:
       security:
       - JWT_v2: []
       summary: Send installer warranty claim and record back-charge
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/subcontractor-portal/visits:
+    get:
+      operationId: v2_listMaintenanceSubcontractorVisits
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: state
+        required: false
+        type: string
+      - in: query
+        name: limit
+        required: false
+        type: integer
+      - in: query
+        name: offset
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Subcontractor portal list maintenance visits
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/subcontractor-portal/visits/{workOrderId}/respond:
+    post:
+      operationId: v2_respondMaintenanceSubcontractorVisit
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Subcontractor portal accept or decline a booked visit
       tags:
       - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/work-orders:
