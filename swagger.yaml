@@ -11308,6 +11308,24 @@ paths:
       summary: Decline an e-sign request publicly
       tags:
       - PortalApi
+  /v2/portal/public/esign/signing-sessions/{token}/events:
+    post:
+      operationId: v2_portalApiPublicEsignSigningLinkEvent
+      parameters:
+      - in: path
+        name: token
+        required: true
+        type: string
+      responses:
+        202:
+          description: Accepted
+        400:
+          description: Bad Request
+        500:
+          description: Internal Server Error
+      summary: Record a signing page event publicly
+      tags:
+      - PortalApi
   /v2/portal/public/esign/signing-sessions/{token}/submissions:
     post:
       operationId: v2_portalApiPublicEsignSubmitSignature
@@ -11592,11 +11610,18 @@ paths:
         name: requestId
         required: true
         type: string
+      - in: query
+        name: include_recipients
+        required: false
+        type: boolean
       responses:
         200:
           description: OK
         401:
           description: Unauthorized
+        403:
+          description: Forbidden - include_recipients asked for by someone who is
+            not the builder's staff
         404:
           description: Signing request not found
         500:
@@ -11800,6 +11825,34 @@ paths:
       security:
       - JWT_v2: []
       summary: Create e-sign signing session
+      tags:
+      - PortalApi
+  /v2/portal/workspaces/{workspaceId}/esign/signing-sessions/{sessionId}/email-outcome:
+    post:
+      operationId: v2_portalApiEsignSigningEmailOutcome
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: sessionId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Signing session not found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Record the outcome of a signing email
       tags:
       - PortalApi
   /v2/portal/workspaces/{workspaceId}/esign/signing-sessions/{sessionId}/mark-used:
