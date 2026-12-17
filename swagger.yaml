@@ -110643,12 +110643,24 @@ paths:
                     coding_lines:
                       items:
                         properties:
+                          amount_entered:
+                            type: number
                           amount_ex_gst:
                             type: number
                             x-nullable: true
+                          amount_includes_gst:
+                            type: boolean
                           cost_code:
                             type: string
                             x-nullable: true
+                          cost_code_num:
+                            type: string
+                            x-nullable: true
+                          index:
+                            type: integer
+                            x-nullable: true
+                          project_id:
+                            type: integer
                         type: object
                       type: array
                     currency:
@@ -110716,6 +110728,35 @@ paths:
                           x-nullable: true
                       type: object
                       x-nullable: true
+                    multi_project:
+                      properties:
+                        can_move_lines:
+                          type: boolean
+                        lead_project_id:
+                          type: integer
+                        locked_line_indexes:
+                          items:
+                            type: integer
+                          type: array
+                        other_projects:
+                          type: object
+                          x-nullable: true
+                        project_ids:
+                          items:
+                            type: integer
+                          type: array
+                        projects:
+                          items:
+                            type: object
+                          type: array
+                        stage:
+                          enum:
+                          - draft
+                          - sent
+                          type: string
+                        total_ex_gst:
+                          type: number
+                      type: object
                     po:
                       properties:
                         confidence:
@@ -112508,10 +112549,13 @@ paths:
         required: true
         schema:
           properties:
+            claim_id:
+              type: string
             decision:
               enum:
               - not_duplicate
               - duplicate
+              - link_existing_claim
               type: string
             duplicate_of:
               type: string
@@ -112522,19 +112566,22 @@ paths:
           type: object
       responses:
         200:
-          description: Decision recorded
+          description: Decision recorded. For link_existing_claim, status is partial
+            when a file could not be filed on the claim
         400:
           description: Invalid request
         403:
           description: Unauthorized
         404:
-          description: Email or original record not found
+          description: Email, original record or existing claim not found
         409:
-          description: Not flagged, or the record already has a claim / payment schedule
+          description: Not flagged, the record already has a claim / payment schedule
+            or is linked to an existing claim, or the claim is on another subcontract,
+            rejected or archived
       security:
       - JWT_v2: []
-      summary: Clear a possible duplicate (with a reason) or archive the record as
-        a duplicate
+      summary: Clear a possible duplicate (with a reason), archive the record as a
+        duplicate, or link it to an existing claim
       tags:
       - InvoiceReconciliation
   /v2/workspaces/{workspace_id}/invoice-reconciliation/email-inbox/{email_id}/identity-check:
@@ -112929,12 +112976,33 @@ paths:
         required: true
         schema:
           properties:
+            action:
+              enum:
+              - approver_line_cost_codes
+              type: string
             claim_form:
               type: object
             invoice_form:
               type: object
             is_overriding:
               type: boolean
+            line_cost_codes:
+              items:
+                properties:
+                  cost_code_num:
+                    type: string
+                    x-nullable: true
+                  index:
+                    type: integer
+                  parts:
+                    items:
+                      type: object
+                    type: array
+                  project_id:
+                    type: integer
+                    x-nullable: true
+                type: object
+              type: array
             line_item_amount_includes_gst:
               type: object
             line_item_amounts:
@@ -112944,6 +113012,10 @@ paths:
             line_item_gst_free:
               type: object
             line_item_matches:
+              type: object
+            line_item_projects:
+              type: object
+            line_item_splits:
               type: object
             record_type:
               enum:
@@ -112965,7 +113037,9 @@ paths:
           type: object
       responses:
         200:
-          description: Draft saved
+          description: "Draft saved. COM-1762 \u2014 for an invoice on several projects\
+            \ also line_item_projects, line_item_splits and locked_line_indexes as\
+            \ stored; for the approver's coding, line_items and uncoded_line_count."
           schema:
             properties:
               message:
@@ -112974,11 +113048,19 @@ paths:
                 type: string
             type: object
         400:
-          description: Invalid request
+          description: "Invalid request. COM-1762 \u2014 error_code and line_errors\
+            \ say which line and why"
         403:
-          description: Unauthorized
+          description: Unauthorized, or (LINE_PROJECT_FORBIDDEN) a line on a project
+            the caller cannot open
         404:
           description: Email not found
+        409:
+          description: Not editable now, or (PROJECT_TRACKING_MISSING) a line's project
+            has no Xero project tracking
+        503:
+          description: "COM-1762 \u2014 the workspace's projects could not be read,\
+            \ nothing was saved"
       security:
       - JWT_v2: []
       summary: Save draft record data for an email
@@ -113030,12 +113112,18 @@ paths:
                 type: string
             type: object
         400:
-          description: Invalid state, wrong record type, or missing convert_payload
-            fields
+          description: "Invalid state, wrong record type, or missing convert_payload\
+            \ fields. COM-1762 \u2014 a line's project, cost code or split is not\
+            \ valid (error_code, line_errors)"
         403:
-          description: Unauthorized
+          description: Unauthorized, or (LINE_PROJECT_FORBIDDEN) a line on a project
+            the caller cannot open
         404:
           description: Email not found
+        409:
+          description: "Already being sent, or COM-1762 \u2014 a line's project has\
+            \ no Xero project tracking (PROJECT_TRACKING_MISSING, projects) or the\
+            \ lines changed since the page was opened (LINE_PROJECTS_OUT_OF_DATE)"
         502:
           description: Approval engine call failed
       security:
