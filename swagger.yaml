@@ -6135,6 +6135,58 @@ paths:
       summary: Link DS Site Channel
       tags:
       - User Profiles
+  /v2/maintenance/public/quote-links/{token}:
+    get:
+      operationId: v2_readMaintenanceQuoteLink
+      parameters:
+      - in: path
+        name: token
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        500:
+          description: Internal Server Error
+      security: []
+      summary: Read a signed rectification quote link
+      tags:
+      - Maintenance Planner
+    post:
+      operationId: v2_answerMaintenanceQuoteLink
+      parameters:
+      - in: path
+        name: token
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        410:
+          description: Gone
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security: []
+      summary: Answer a signed rectification quote link
+      tags:
+      - Maintenance Planner
   /v2/migrations/{migrationId}:
     post:
       operationId: v2_runMigration
@@ -46541,6 +46593,87 @@ paths:
       summary: Linked workspaces (read-only, workspace-facing)
       tags:
       - Workspace Groups
+  /v2/workspaces/{workspaceId}/maintenance/back-charges:
+    get:
+      operationId: v2_listMaintenanceBackCharges
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: installer_subcontract_id
+        required: false
+        type: string
+      - in: query
+        name: installer_company_id
+        required: false
+        type: string
+      - in: query
+        name: defect_id
+        required: false
+        type: string
+      - in: query
+        name: status
+        required: false
+        type: string
+      - in: query
+        name: limit
+        required: false
+        type: integer
+      - in: query
+        name: offset
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: List warranty back-charges
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/back-charges/{backChargeId}:
+    patch:
+      operationId: v2_updateMaintenanceBackCharge
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: backChargeId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Update a warranty back-charge
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/defects:
     get:
       operationId: v2_listMaintenanceDefects
@@ -46759,6 +46892,451 @@ paths:
       security:
       - JWT_v2: []
       summary: Check and repair the Maintenance Planner DS Site kit now
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/price-lists/items:
+    get:
+      operationId: v2_listMaintenanceQuotePriceListItems
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: price_list_id
+        required: false
+        type: string
+      - in: query
+        name: agreement_id
+        required: false
+        type: string
+      - in: query
+        name: q
+        required: false
+        type: string
+      - in: query
+        name: limit
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Search price list items for quotes
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes:
+    get:
+      operationId: v2_listMaintenanceQuotes
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: defect_id
+        required: false
+        type: string
+      - in: query
+        name: site_id
+        required: false
+        type: string
+      - in: query
+        name: agreement_id
+        required: false
+        type: string
+      - in: query
+        name: asset_code
+        required: false
+        type: string
+      - in: query
+        name: status
+        required: false
+        type: string
+      - in: query
+        name: warranty
+        required: false
+        type: boolean
+      - in: query
+        name: q
+        required: false
+        type: string
+      - in: query
+        name: limit
+        required: false
+        type: integer
+      - in: query
+        name: offset
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: List rectification quotes
+      tags:
+      - Maintenance Planner
+    post:
+      operationId: v2_createMaintenanceQuote
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: Replay
+        201:
+          description: Created
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Create a draft rectification quote
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes/{quoteId}:
+    get:
+      operationId: v2_getMaintenanceQuote
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Read a rectification quote
+      tags:
+      - Maintenance Planner
+    patch:
+      operationId: v2_updateMaintenanceQuote
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Edit a draft rectification quote
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes/{quoteId}/approve-internal:
+    post:
+      operationId: v2_approveMaintenanceQuoteInternal
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Approve rectification quote under DoA
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes/{quoteId}/cancel:
+    post:
+      operationId: v2_cancelMaintenanceQuote
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Cancel a rectification quote
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes/{quoteId}/client-response:
+    post:
+      operationId: v2_respondMaintenanceQuoteClient
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Record client approval or decline of rectification quote
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes/{quoteId}/reject-internal:
+    post:
+      operationId: v2_rejectMaintenanceQuoteInternal
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Reject rectification quote under DoA
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes/{quoteId}/send:
+    post:
+      operationId: v2_sendMaintenanceQuote
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Send rectification quote to client
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes/{quoteId}/submit-for-approval:
+    post:
+      operationId: v2_submitMaintenanceQuoteForApproval
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Submit rectification quote for internal DoA approval
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/quotes/{quoteId}/warranty-claim:
+    post:
+      operationId: v2_claimMaintenanceQuoteWarranty
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: quoteId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Send installer warranty claim and record back-charge
       tags:
       - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/work-orders:
