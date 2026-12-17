@@ -47140,6 +47140,43 @@ paths:
       summary: Raise the work order's purchase order
       tags:
       - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/sign-off:
+    post:
+      operationId: v2_signOffMaintenanceWorkOrder
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: workOrderId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Sign off a work order from the list screen
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/work-orders/{workOrderId}/status:
     post:
       operationId: v2_moveMaintenanceWorkOrder
