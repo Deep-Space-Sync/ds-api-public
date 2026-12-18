@@ -82514,6 +82514,50 @@ paths:
       summary: Edit Subcontract Payment Schedule By Id
       tags:
       - Cost
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/subcontract-payment-schedules/{scheduleId}/accepted-dates:
+    patch:
+      operationId: v2_changeSubcontractPaymentScheduleAcceptedDates
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: scheduleId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            payment_due_date:
+              type: string
+            posting_date:
+              type: string
+            reason:
+              type: string
+          type: object
+      responses:
+        200:
+          description: The dates were saved; a pushed schedule then needs a Re-send
+            to Xero
+        403:
+          description: A subcontractor, or no Move commercial period permission for
+            a posting date change
+        409:
+          description: Not accepted, a locked date, a closed period, the bill paid
+            or Xero's lock date
+      security:
+      - JWT_v2: []
+      summary: Change the posting date / payment due date of an Accepted Subcontract
+        Payment Schedule (COM-1743)
+      tags:
+      - Cost
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/subcontract-payment-schedules/{scheduleId}/activity:
     get:
       operationId: v2_getSubcontractPaymentScheduleActivity
