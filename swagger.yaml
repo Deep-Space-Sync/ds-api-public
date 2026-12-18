@@ -16396,6 +16396,26 @@ paths:
       summary: Record that the recipient viewed the document (token)
       tags:
       - Cost
+  /v2/workspaces/public/cost/public/tender-inbound:
+    post:
+      consumes:
+      - multipart/form-data
+      - application/x-www-form-urlencoded
+      operationId: v2_publicTenderInbound
+      responses:
+        200:
+          description: Filed, or deliberately dropped (unknown or revoked address,
+            machine reply)
+        406:
+          description: Bad or stale Mailgun signature (Mailgun does not retry)
+        500:
+          description: Could not file the email (Mailgun retries)
+        503:
+          description: Signing key unavailable (Mailgun retries)
+      security: []
+      summary: Receive an email sent to a tender relay address (Mailgun Route forward)
+      tags:
+      - Cost
   /v2/workspaces/public/cost/public/tender-tokens/{token}:
     get:
       operationId: v2_getPublicTenderPortal
@@ -30776,6 +30796,63 @@ paths:
       tags:
       - Cost
       x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/cost/tender-packages/{tenderPackageId}/reply-relay:
+    get:
+      operationId: v2_getTenderPackageReplyRelay
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: tenderPackageId
+        required: true
+        type: string
+      responses:
+        200:
+          description: '{data: {enabled, forward_address, unfiled_emails}}'
+        401:
+          description: Unauthorized
+        404:
+          description: Tender package not found
+      security:
+      - JWT_v2: []
+      summary: Get a tender package's forward address and its emails with no PDF
+      tags:
+      - Cost
+      x-min-permissions: isCostUser
+    post:
+      operationId: v2_dismissTenderPackageInboundEmail
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: tenderPackageId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            dismiss_email_id:
+              type: string
+          type: object
+      responses:
+        200:
+          description: Dismissed
+        400:
+          description: dismiss_email_id missing
+        404:
+          description: Email not found on this package
+      security:
+      - JWT_v2: []
+      summary: Dismiss an emailed reply that carried no PDF
+      tags:
+      - Cost
       x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/cost/tender-packages/{tenderPackageId}/subcontractors/{taxId}:
     patch:
