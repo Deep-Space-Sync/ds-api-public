@@ -9502,6 +9502,174 @@ paths:
       summary: A company's workers on a project, with their onboarding state
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-entry-workflow:
+    delete:
+      operationId: v2_portalV2DeleteSiteEntryWorkflow
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: project_id
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK - what the scope resolves to now
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - site entry steps are set up by Deep Space staff
+        404:
+          description: There is no file here
+        409:
+          description: Projects in the workspace have their own file
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Remove a Site Entry workflow file
+      tags:
+      - PortalApi
+    get:
+      operationId: v2_portalV2GetSiteEntryWorkflow
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: project_id
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - only the builder's team or Deep Space staff
+        500:
+          description: Internal Server Error
+        503:
+          description: The caller's role could not be read
+      security:
+      - JWT_v2: []
+      summary: The Site Entry workflow file a project or the company runs
+      tags:
+      - PortalApi
+    put:
+      operationId: v2_portalV2SaveSiteEntryWorkflow
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: project_id
+        required: false
+        type: integer
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            base_revision:
+              type: integer
+            dry_run:
+              type: boolean
+            file:
+              type: object
+          type: object
+      responses:
+        200:
+          description: OK - the saved file as GET answers it, or the dry run's problems
+        400:
+          description: The body is not valid
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - site entry steps are set up by Deep Space staff
+        409:
+          description: The file changed since base_revision, or a project file without
+            a company file
+        422:
+          description: The file has problems (listed in problems)
+        500:
+          description: Internal Server Error
+        502:
+          description: The change could not be written to DS Site, so it was not saved
+      security:
+      - JWT_v2: []
+      summary: Save a Site Entry workflow file
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-entry-workflow/presets:
+    get:
+      operationId: v2_portalV2GetSiteEntryWorkflowPresets
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - only the builder's team or Deep Space staff
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Site Entry presets and step types
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-entry-workflow/revert:
+    post:
+      operationId: v2_portalV2RevertSiteEntryWorkflow
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: project_id
+        required: false
+        type: integer
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            base_revision:
+              type: integer
+          type: object
+      responses:
+        200:
+          description: OK - the file as GET answers it
+        400:
+          description: The body is not valid
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - site entry steps are set up by Deep Space staff
+        404:
+          description: There is no file here
+        409:
+          description: The file changed since base_revision, or there is nothing to
+            go back to
+        500:
+          description: Internal Server Error
+        502:
+          description: The change could not be written to DS Site, so it was not saved
+      security:
+      - JWT_v2: []
+      summary: Go back to the previous Site Entry workflow
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-inductions/directory-status:
     post:
       operationId: v2_portalV2PostSiteInductionDirectoryStatus
