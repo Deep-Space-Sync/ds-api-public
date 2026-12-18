@@ -28867,6 +28867,111 @@ paths:
       - Cost
       x-ds-test-enabled: true
       x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/cost/tender-packages/batch-from-scopes/commit:
+    post:
+      operationId: v2_commitBatchScopesForTenderPackages
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            creation_mode:
+              enum:
+              - single_trade
+              - multi_trade
+              type: string
+            due_date:
+              type: string
+            issue_date:
+              type: string
+            items:
+              items:
+                type: object
+              type: array
+            package_name:
+              type: string
+            project_id:
+              type: integer
+            save_project_scopes:
+              type: boolean
+            tender_stage:
+              enum:
+              - preconstruction
+              - post_award
+              type: string
+          required:
+          - project_id
+          - items
+          type: object
+      responses:
+        201:
+          description: Created tender packages and project scopes
+          schema:
+            type: object
+        400:
+          description: Invalid request
+        401:
+          description: Unauthorized
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Commit parsed Scope of Works files into Project CDE and generate Single-Trade
+        or Multi-Trade Tender Packages
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/cost/tender-packages/batch-from-scopes/parse:
+    post:
+      operationId: v2_parseBatchScopesForTenderPackages
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            files:
+              items:
+                properties:
+                  content_type:
+                    type: string
+                  file_base64:
+                    type: string
+                  file_name:
+                    type: string
+                type: object
+              type: array
+            project_id:
+              type: integer
+          type: object
+      responses:
+        200:
+          description: Parsed preview rows with trade matching and warnings
+          schema:
+            type: object
+        400:
+          description: Invalid request
+        401:
+          description: Unauthorized
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Parse uploaded Scope of Works files for fast-path tender package creation
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/cost/tender-packages/enums:
     get:
       operationId: v2_getTenderPackageEnums
