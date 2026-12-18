@@ -27422,6 +27422,17 @@ paths:
       - in: query
         name: status
         type: string
+      - enum:
+        - workspace
+        - project
+        - package
+        - all
+        in: query
+        name: scope_level
+        type: string
+      - in: query
+        name: project_id
+        type: integer
       responses:
         200:
           description: Successful response
@@ -27575,6 +27586,38 @@ paths:
       security:
       - JWT_v2: []
       summary: Load a region's starter Scope of Works templates into the workspace
+      tags:
+      - Scope Templates
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/cost/scope-templates/upload-file:
+    post:
+      operationId: v2_uploadScopeTemplateFile
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          type: object
+      responses:
+        201:
+          description: File stored in Project CDE Scope of Works system folder
+          schema:
+            type: object
+        400:
+          description: Invalid file or missing project_id
+        401:
+          description: Unauthorized
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Upload a Scope of Works PDF/DOCX into Project CDE ('Scope of Works'
+        system folder)
       tags:
       - Scope Templates
       x-ds-test-enabled: true
@@ -27771,6 +27814,46 @@ paths:
       security:
       - JWT_v2: []
       summary: Publish Scope Template
+      tags:
+      - Scope Templates
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/cost/scope-templates/{templateId}/upload-file:
+    post:
+      operationId: v2_attachScopeTemplateFile
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: templateId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          type: object
+      responses:
+        200:
+          description: Scope updated with uploaded CDE file
+          schema:
+            type: object
+        400:
+          description: Invalid request
+        401:
+          description: Unauthorized
+        404:
+          description: Scope template not found
+        409:
+          description: "Published package scope is locked (PRE-620 \u2014 use an addendum)"
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Upload and attach a Scope of Works PDF/DOCX onto an existing scope
+        template
       tags:
       - Scope Templates
       x-ds-test-enabled: true
