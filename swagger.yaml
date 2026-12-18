@@ -7655,6 +7655,10 @@ paths:
         name: today
         required: false
         type: string
+      - in: query
+        name: include_details
+        required: false
+        type: boolean
       responses:
         200:
           description: OK
