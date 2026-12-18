@@ -28475,6 +28475,13 @@ paths:
         name: tender_id
         required: false
         type: string
+      - enum:
+        - preconstruction
+        - post_award
+        in: query
+        name: tender_stage
+        required: false
+        type: string
       - in: query
         name: q
         required: false
@@ -28668,6 +28675,8 @@ paths:
               type: array
             name:
               type: string
+            procurement_number:
+              type: string
             project_id:
               type: integer
             tender_id:
@@ -28676,6 +28685,11 @@ paths:
               enum:
               - single_trade
               - multi_trade
+              type: string
+            tender_stage:
+              enum:
+              - preconstruction
+              - post_award
               type: string
             tender_status:
               enum:
@@ -29881,6 +29895,73 @@ paths:
       security:
       - JWT_v2: []
       summary: Resolve BoQ pre-fill values for a tender package
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/cost/tender-packages/{tenderPackageId}/copy:
+    post:
+      operationId: v2_copyTenderPackage
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: tenderPackageId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: false
+        schema:
+          properties:
+            copy_invitees:
+              type: boolean
+            copy_itt_letter:
+              type: boolean
+            copy_scope:
+              type: boolean
+            copy_tags:
+              type: boolean
+            copy_tender_sets:
+              type: boolean
+            copy_trade_sections:
+              type: boolean
+            due_date:
+              format: date
+              type: string
+            issue_date:
+              format: date
+              type: string
+            name:
+              type: string
+            procurement_number:
+              type: string
+            project_id:
+              type: integer
+            tender_stage:
+              enum:
+              - preconstruction
+              - post_award
+              type: string
+          type: object
+      responses:
+        201:
+          description: Copied tender package created
+          schema:
+            type: object
+        400:
+          description: Invalid request
+        401:
+          description: Unauthorized
+        404:
+          description: Source package not found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Copy Tender Package as New Draft
       tags:
       - Cost
       x-ds-test-enabled: true
