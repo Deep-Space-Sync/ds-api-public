@@ -9527,6 +9527,9 @@ paths:
           description: Projects in the workspace have their own file
         500:
           description: Internal Server Error
+        502:
+          description: DS Site sign-in could not be brought in line, so the file was
+            not removed
       security:
       - JWT_v2: []
       summary: Remove a Site Entry workflow file
@@ -9625,6 +9628,36 @@ paths:
       security:
       - JWT_v2: []
       summary: Site Entry presets and step types
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-entry-workflow/reapply:
+    post:
+      operationId: v2_portalV2ReapplySiteEntryWorkflow
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: project_id
+        required: false
+        type: integer
+      responses:
+        200:
+          description: OK - the file as GET answers it
+        401:
+          description: Unauthorized - a verified Deep Space sign-in is required
+        403:
+          description: Forbidden - site entry steps are set up by Deep Space staff
+        500:
+          description: Internal Server Error
+        502:
+          description: DS Site sign-in could not be brought in line; the form was
+            left as it was
+      security:
+      - JWT_v2: []
+      summary: Write the DS Site sign-in rules again from the Site Entry workflow
+        files
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-entry-workflow/revert:
