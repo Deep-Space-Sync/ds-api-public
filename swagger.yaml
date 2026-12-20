@@ -18400,6 +18400,67 @@ paths:
       summary: List a bundle's recent runs (Automation page, workspace-manager read)
       tags:
       - Automation
+  /v2/workspaces/{workspaceId}/automation/ds-pro/model-audit-summary/run:
+    post:
+      operationId: v2_runDsProModelAuditSummary
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            attach_pdf:
+              type: boolean
+            discipline_filter:
+              type: string
+            email:
+              type: object
+            force:
+              type: boolean
+            idempotent_job_key:
+              type: string
+            identity_prefix:
+              type: string
+            include_discipline_breakdown:
+              type: boolean
+            include_discipline_primary_contacts:
+              type: boolean
+            mode:
+              enum:
+              - dry_run
+              - send
+              type: string
+            project_id:
+              type: integer
+            recipients:
+              items:
+                type: object
+              type: array
+            report_scope:
+              enum:
+              - project
+              - discipline
+              type: string
+            run_date:
+              type: string
+          required:
+          - project_id
+          type: object
+      responses:
+        200:
+          description: Model Audit summary executed (or previewed in dry_run mode)
+        409:
+          description: model-audit powerup is not enabled for this project
+      security:
+      - JWT_v2: []
+      summary: Run DS Pro weekly Model Audit summary email (with optional Lite PDF)
+        (DSP-22)
+      tags:
+      - Automation
   /v2/workspaces/{workspaceId}/automation/logs:
     get:
       operationId: v2_listAutomationLogs
