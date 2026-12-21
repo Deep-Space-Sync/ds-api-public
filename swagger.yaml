@@ -36748,6 +36748,21 @@ paths:
         name: workspaceId
         required: true
         type: string
+      - in: query
+        name: country
+        required: false
+        type: string
+      - in: query
+        name: region
+        required: false
+        type: string
+      - collectionFormat: multi
+        in: query
+        items:
+          type: string
+        name: trade
+        required: false
+        type: array
       responses:
         200:
           description: Filter values for the global-directory search (country/region/trade)
