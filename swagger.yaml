@@ -21881,6 +21881,377 @@ paths:
       summary: Update company settings
       tags:
       - Company Settings
+  /v2/workspaces/{workspaceId}/company-settings/defect-categories:
+    get:
+      operationId: v2_getDefectCategories
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: The defect categories
+          schema:
+            properties:
+              categories:
+                items:
+                  properties:
+                    active:
+                      type: boolean
+                    code:
+                      type: string
+                    id:
+                      type: string
+                    items:
+                      items:
+                        properties:
+                          active:
+                            type: boolean
+                          categoryId:
+                            type: string
+                          defaultTradeId:
+                            type: string
+                          defaultTradeName:
+                            type: string
+                          id:
+                            type: string
+                          label:
+                            type: string
+                          name:
+                            type: string
+                          number:
+                            type: string
+                          order:
+                            type: integer
+                        type: object
+                      type: array
+                    label:
+                      type: string
+                    name:
+                      type: string
+                    order:
+                      type: integer
+                  type: object
+                type: array
+              updatedAt:
+                format: date-time
+                type: string
+              updatedBy:
+                type: string
+              version:
+                type: integer
+            type: object
+        401:
+          description: Unauthorized
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Get the defect categories
+      tags:
+      - Company Settings
+    put:
+      operationId: v2_replaceDefectCategories
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            categories:
+              items:
+                properties:
+                  active:
+                    type: boolean
+                  code:
+                    type: string
+                  id:
+                    type: string
+                  items:
+                    items:
+                      properties:
+                        active:
+                          type: boolean
+                        defaultTradeId:
+                          type: string
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        number:
+                          type: string
+                      required:
+                      - name
+                      type: object
+                    type: array
+                  name:
+                    type: string
+                required:
+                - name
+                type: object
+              type: array
+            version:
+              type: integer
+          required:
+          - version
+          - categories
+          type: object
+      responses:
+        200:
+          description: The list as saved, at the next version
+          schema:
+            properties:
+              categories:
+                items:
+                  properties:
+                    active:
+                      type: boolean
+                    code:
+                      type: string
+                    id:
+                      type: string
+                    items:
+                      items:
+                        properties:
+                          active:
+                            type: boolean
+                          categoryId:
+                            type: string
+                          defaultTradeId:
+                            type: string
+                          defaultTradeName:
+                            type: string
+                          id:
+                            type: string
+                          label:
+                            type: string
+                          name:
+                            type: string
+                          number:
+                            type: string
+                          order:
+                            type: integer
+                        type: object
+                      type: array
+                    label:
+                      type: string
+                    name:
+                      type: string
+                    order:
+                      type: integer
+                  type: object
+                type: array
+              updatedAt:
+                format: date-time
+                type: string
+              updatedBy:
+                type: string
+              version:
+                type: integer
+            type: object
+        401:
+          description: Unauthorized
+        409:
+          description: The list was changed by someone else since it was read
+        422:
+          description: A rule was broken; detail says which
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Replace the defect categories
+      tags:
+      - Company Settings
+  /v2/workspaces/{workspaceId}/company-settings/defect-categories/export:
+    get:
+      operationId: v2_exportDefectCategories
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - enum:
+        - json
+        - csv
+        in: query
+        name: format
+        required: false
+        type: string
+      produces:
+      - application/json
+      - text/csv
+      responses:
+        200:
+          description: The rows (JSON) or the CSV file
+          schema:
+            properties:
+              rows:
+                items:
+                  properties:
+                    active:
+                      type: boolean
+                    categoryCode:
+                      type: string
+                    categoryId:
+                      type: string
+                    categoryName:
+                      type: string
+                    defaultTrade:
+                      type: string
+                    defaultTradeId:
+                      type: string
+                    itemId:
+                      type: string
+                    itemName:
+                      type: string
+                    itemNumber:
+                      type: string
+                  type: object
+                type: array
+            type: object
+        401:
+          description: Unauthorized
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Export the defect categories
+      tags:
+      - Company Settings
+  /v2/workspaces/{workspaceId}/company-settings/defect-categories/import:
+    post:
+      operationId: v2_importDefectCategories
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            dryRun:
+              type: boolean
+            rows:
+              items:
+                properties:
+                  active:
+                    type: string
+                  categoryCode:
+                    type: string
+                  categoryName:
+                    type: string
+                  defaultTrade:
+                    type: string
+                  itemName:
+                    type: string
+                  itemNumber:
+                    type: string
+                type: object
+              maxItems: 5000
+              type: array
+          required:
+          - rows
+          type: object
+      responses:
+        200:
+          description: The import report and the list after it
+          schema:
+            properties:
+              categories:
+                items:
+                  properties:
+                    active:
+                      type: boolean
+                    code:
+                      type: string
+                    id:
+                      type: string
+                    items:
+                      items:
+                        properties:
+                          active:
+                            type: boolean
+                          categoryId:
+                            type: string
+                          defaultTradeId:
+                            type: string
+                          defaultTradeName:
+                            type: string
+                          id:
+                            type: string
+                          label:
+                            type: string
+                          name:
+                            type: string
+                          number:
+                            type: string
+                          order:
+                            type: integer
+                        type: object
+                      type: array
+                    label:
+                      type: string
+                    name:
+                      type: string
+                    order:
+                      type: integer
+                  type: object
+                type: array
+              created:
+                properties:
+                  categories:
+                    type: integer
+                  items:
+                    type: integer
+                type: object
+              dryRun:
+                type: boolean
+              failed:
+                items:
+                  properties:
+                    reason:
+                      type: string
+                    row:
+                      type: integer
+                  type: object
+                type: array
+              notes:
+                items:
+                  properties:
+                    note:
+                      type: string
+                    row:
+                      type: integer
+                  type: object
+                type: array
+              skipped:
+                properties:
+                  categories:
+                    type: integer
+                  items:
+                    type: integer
+                type: object
+              version:
+                type: integer
+            type: object
+        401:
+          description: Unauthorized
+        422:
+          description: rows missing or over 5000
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Import defect category rows
+      tags:
+      - Company Settings
   /v2/workspaces/{workspaceId}/cost/activities:
     get:
       operationId: v2_getCostActivities
