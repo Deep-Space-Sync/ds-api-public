@@ -87611,6 +87611,529 @@ paths:
       summary: Upload classified data file
       tags:
       - Upload Data
+  /v2/workspaces/{workspaceId}/projects/{projectId}/defect-settings:
+    get:
+      operationId: v2_getProjectDefectSettings
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: The project's defect settings
+          schema:
+            properties:
+              categories:
+                items:
+                  properties:
+                    active:
+                      type: boolean
+                    categoryId:
+                      type: string
+                    company:
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                      type: object
+                    items:
+                      items:
+                        properties:
+                          active:
+                            type: boolean
+                          effectiveCompany:
+                            properties:
+                              id:
+                                type: integer
+                              name:
+                                type: string
+                            type: object
+                          itemId:
+                            type: string
+                          label:
+                            type: string
+                          override:
+                            properties:
+                              id:
+                                type: integer
+                              name:
+                                type: string
+                            type: object
+                        type: object
+                      type: array
+                    label:
+                      type: string
+                  type: object
+                type: array
+              defaults:
+                properties:
+                  daysToRespond:
+                    type: integer
+                  defectManager:
+                    properties:
+                      email:
+                        type: string
+                      name:
+                        type: string
+                      userId:
+                        type: string
+                    type: object
+                  distribution:
+                    items:
+                      properties:
+                        email:
+                          type: string
+                        name:
+                          type: string
+                        userId:
+                          type: string
+                      type: object
+                    type: array
+                  finalApprover:
+                    properties:
+                      email:
+                        type: string
+                      name:
+                        type: string
+                      userId:
+                        type: string
+                    type: object
+                  sendOverdueEmails:
+                    type: boolean
+                type: object
+              dryRun:
+                type: boolean
+              isSet:
+                type: boolean
+              projectId:
+                type: integer
+              stale:
+                items:
+                  properties:
+                    categoryId:
+                      type: string
+                    company:
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                      type: object
+                    id:
+                      type: string
+                    kind:
+                      enum:
+                      - category
+                      - item
+                      type: string
+                    label:
+                      type: string
+                    reason:
+                      enum:
+                      - not_in_list
+                      - switched_off
+                      - company_not_on_project
+                      type: string
+                  type: object
+                type: array
+              updatedAt:
+                format: date-time
+                type: string
+              updatedBy:
+                type: string
+              version:
+                type: integer
+            type: object
+        401:
+          description: Unauthorized
+        403:
+          description: No access to the project
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Get a project's defect settings
+      tags:
+      - Project Defect Settings
+    put:
+      operationId: v2_saveProjectDefectSettings
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: dryRun
+        required: false
+        type: boolean
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            categories:
+              items:
+                properties:
+                  categoryId:
+                    type: string
+                  companyId:
+                    type: integer
+                required:
+                - categoryId
+                type: object
+              type: array
+            defaults:
+              properties:
+                daysToRespond:
+                  type: integer
+                defectManagerUserId:
+                  type: string
+                distributionUserIds:
+                  items:
+                    type: string
+                  type: array
+                finalApproverUserId:
+                  type: string
+                sendOverdueEmails:
+                  type: boolean
+              type: object
+            itemOverrides:
+              items:
+                properties:
+                  companyId:
+                    type: integer
+                  itemId:
+                    type: string
+                required:
+                - itemId
+                type: object
+              type: array
+            version:
+              type: integer
+          required:
+          - version
+          type: object
+      responses:
+        200:
+          description: The saved settings (or, with dryRun, what would be saved)
+          schema:
+            properties:
+              categories:
+                items:
+                  properties:
+                    active:
+                      type: boolean
+                    categoryId:
+                      type: string
+                    company:
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                      type: object
+                    items:
+                      items:
+                        properties:
+                          active:
+                            type: boolean
+                          effectiveCompany:
+                            properties:
+                              id:
+                                type: integer
+                              name:
+                                type: string
+                            type: object
+                          itemId:
+                            type: string
+                          label:
+                            type: string
+                          override:
+                            properties:
+                              id:
+                                type: integer
+                              name:
+                                type: string
+                            type: object
+                        type: object
+                      type: array
+                    label:
+                      type: string
+                  type: object
+                type: array
+              defaults:
+                properties:
+                  daysToRespond:
+                    type: integer
+                  defectManager:
+                    properties:
+                      email:
+                        type: string
+                      name:
+                        type: string
+                      userId:
+                        type: string
+                    type: object
+                  distribution:
+                    items:
+                      properties:
+                        email:
+                          type: string
+                        name:
+                          type: string
+                        userId:
+                          type: string
+                      type: object
+                    type: array
+                  finalApprover:
+                    properties:
+                      email:
+                        type: string
+                      name:
+                        type: string
+                      userId:
+                        type: string
+                    type: object
+                  sendOverdueEmails:
+                    type: boolean
+                type: object
+              dryRun:
+                type: boolean
+              isSet:
+                type: boolean
+              projectId:
+                type: integer
+              stale:
+                items:
+                  properties:
+                    categoryId:
+                      type: string
+                    company:
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                      type: object
+                    id:
+                      type: string
+                    kind:
+                      enum:
+                      - category
+                      - item
+                      type: string
+                    label:
+                      type: string
+                    reason:
+                      enum:
+                      - not_in_list
+                      - switched_off
+                      - company_not_on_project
+                      type: string
+                  type: object
+                type: array
+              updatedAt:
+                format: date-time
+                type: string
+              updatedBy:
+                type: string
+              version:
+                type: integer
+            type: object
+        401:
+          description: Unauthorized
+        403:
+          description: Not allowed to change this project's defect settings
+        409:
+          description: The settings were changed by someone else since they were read
+        422:
+          description: A rule was broken; detail says the first, errors lists each
+          schema:
+            properties:
+              detail:
+                type: string
+              errors:
+                items:
+                  properties:
+                    field:
+                      type: string
+                    id:
+                      type: string
+                    reason:
+                      type: string
+                  type: object
+                type: array
+            type: object
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Save a project's defect settings
+      tags:
+      - Project Defect Settings
+  /v2/workspaces/{workspaceId}/projects/{projectId}/defect-settings/companies:
+    get:
+      operationId: v2_getProjectDefectCompanies
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: query
+        name: q
+        required: false
+        type: string
+      responses:
+        200:
+          description: The companies on the project
+          schema:
+            properties:
+              companies:
+                items:
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    onContract:
+                      type: boolean
+                    sources:
+                      items:
+                        enum:
+                        - subcontract
+                        - purchase_order
+                        - external_stakeholder
+                        type: string
+                      type: array
+                    types:
+                      items:
+                        enum:
+                        - Subcontractor
+                        - Supplier
+                        type: string
+                      type: array
+                  type: object
+                type: array
+              unlinkedStakeholders:
+                type: integer
+            type: object
+        401:
+          description: Unauthorized
+        403:
+          description: No access to the project
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Companies a defect category can be given to on this project
+      tags:
+      - Project Defect Settings
+  /v2/workspaces/{workspaceId}/projects/{projectId}/defect-settings/copy:
+    post:
+      operationId: v2_copyProjectDefectSettings
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            dryRun:
+              type: boolean
+            includeDefaults:
+              type: boolean
+            sourceProjectId:
+              type: integer
+            version:
+              type: integer
+          required:
+          - sourceProjectId
+          - version
+          type: object
+      responses:
+        200:
+          description: The target's settings after the copy (or, with dryRun, what
+            they would be), with what was copied and skipped
+          schema:
+            properties:
+              copied:
+                properties:
+                  categories:
+                    type: integer
+                  defaults:
+                    type: boolean
+                  items:
+                    type: integer
+                type: object
+              dryRun:
+                type: boolean
+              skipped:
+                items:
+                  properties:
+                    company:
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                      type: object
+                    id:
+                      type: string
+                    kind:
+                      enum:
+                      - category
+                      - item
+                      - user
+                      type: string
+                    label:
+                      type: string
+                    reason:
+                      enum:
+                      - company_not_on_project
+                      - user_not_on_project
+                      - not_in_list
+                      type: string
+                  type: object
+                type: array
+            type: object
+        401:
+          description: Unauthorized
+        403:
+          description: Not allowed to change this project's defect settings
+        404:
+          description: The source project was not found, or no access to it
+        409:
+          description: The settings were changed by someone else since they were read
+        422:
+          description: Same project, or the source has no defect settings
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Copy defect settings from another project
+      tags:
+      - Project Defect Settings
   /v2/workspaces/{workspaceId}/projects/{projectId}/download/{ds_data_type}:
     get:
       operationId: v2_getProjectDownload
