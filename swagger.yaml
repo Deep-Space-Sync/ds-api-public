@@ -10079,6 +10079,87 @@ paths:
       summary: One site briefing and everything that happened to it
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/companies:
+    get:
+      operationId: v2_portalV2ListMySiteOnboardingCompanies
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the workspace has not switched on Workers choose
+            their own company on the site QR code
+        404:
+          description: The project does not exist in this workspace, or is archived
+        500:
+          description: Internal Server Error
+        503:
+          description: The project or its companies could not be read
+      security:
+      - JWT_v2: []
+      summary: The companies on one project's team list, for a new worker to say which
+        they work for
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/company:
+    post:
+      operationId: v2_portalV2ClaimSiteOnboardingCompany
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            company_id:
+              type: integer
+          required:
+          - company_id
+          type: object
+      responses:
+        200:
+          description: OK - what was recorded, as company.id and company.name
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the workspace has not switched this on, or the
+            caller already holds a role or a membership at this builder
+        404:
+          description: The project does not exist in this workspace, or is archived
+        409:
+          description: The caller's company is already set (the builder confirmed
+            it meanwhile), or the builder has started setting them up
+        422:
+          description: The company is not on this project's team list, or company_id
+            is missing or not a positive integer
+        500:
+          description: Internal Server Error
+        503:
+          description: A read the claim rests on failed, or the record could not be
+            written; nothing else was written
+      security:
+      - JWT_v2: []
+      summary: The caller says which of the project's companies they work for (a claim,
+        confirmed by the builder later)
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/hazardous-substances:
     get:
       operationId: v2_portalV2GetSiteHazardousSubstances
@@ -10687,6 +10768,85 @@ paths:
       - JWT_v2: []
       summary: The Site Manager says which of the project's companies a worker is
         with
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}/company/decline:
+    post:
+      operationId: v2_portalV2DeclineWorkerCompanyOnSite
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's staff, or may not
+            clear workers on this project
+        404:
+          description: The project does not exist in this workspace or is archived,
+            or there is no such worker
+        409:
+          description: The worker has no unconfirmed claim on this project
+        500:
+          description: Internal Server Error
+        503:
+          description: The claim could not be read or written
+      security:
+      - JWT_v2: []
+      summary: Not with this company - clear the company a worker claimed, so they
+        pick again
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}/sign-off:
+    post:
+      operationId: v2_portalV2SignOffWorkerOnSite
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: workerId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK - the worker's steps afresh, with sign_off_result (which
+            may name an action that failed)
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller is not the builder's staff, or may not
+            clear workers on this project
+        404:
+          description: The project does not exist in this workspace or is archived,
+            or there is no such worker
+        409:
+          description: Nothing of the worker's is waiting on the builder
+        500:
+          description: Internal Server Error
+        503:
+          description: A read the sign-off rests on failed before anything was done
+      security:
+      - JWT_v2: []
+      summary: Clear everything of one worker's that is waiting on the builder, in
+        one call
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/workers/{workerId}/site-induction/inducted:
