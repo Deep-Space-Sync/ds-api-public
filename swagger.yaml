@@ -114721,6 +114721,108 @@ paths:
       summary: Push converted supplier invoice to Xero as a Bill
       tags:
       - InvoiceReconciliation
+  /v2/workspaces/{workspace_id}/invoice-reconciliation/email-inbox/{email_id}/reopen:
+    get:
+      operationId: v2_getReopenRejectedInvoiceEmailEligibility
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: path
+        name: email_id
+        required: true
+        type: string
+      responses:
+        200:
+          description: Eligibility payload
+          schema:
+            properties:
+              data:
+                properties:
+                  authorized:
+                    type: boolean
+                  blockers:
+                    items:
+                      type: string
+                    type: array
+                  blockers_detail:
+                    items:
+                      type: object
+                    type: array
+                  can_force:
+                    type: boolean
+                  can_revert:
+                    type: boolean
+                  current_status:
+                    type: string
+                  is_workspace_manager:
+                    type: boolean
+                  landing_status:
+                    type: string
+                type: object
+              message:
+                type: string
+            type: object
+        403:
+          description: Record belongs to another workspace
+        404:
+          description: Email not found
+      security:
+      - JWT_v2: []
+      summary: Reopen eligibility for a rejected invoice record
+      tags:
+      - InvoiceReconciliation
+    post:
+      operationId: v2_reopenRejectedInvoiceEmail
+      parameters:
+      - in: path
+        name: workspace_id
+        required: true
+        type: string
+      - in: path
+        name: email_id
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            reason:
+              type: string
+          required:
+          - reason
+          type: object
+      responses:
+        200:
+          description: Record reopened
+          schema:
+            properties:
+              data:
+                properties:
+                  previous_status:
+                    type: string
+                  status:
+                    type: string
+                type: object
+              message:
+                type: string
+            type: object
+        400:
+          description: Missing reason, or the record is not at Rejected
+        403:
+          description: "Unauthorized \u2014 requires a workspace manager"
+        404:
+          description: Email not found
+        409:
+          description: "Blockers exist (see blockers_detail) \u2014 the record is\
+            \ deleted, was converted, or is live elsewhere"
+      security:
+      - JWT_v2: []
+      summary: Reopen a rejected invoice record
+      tags:
+      - InvoiceReconciliation
   /v2/workspaces/{workspace_id}/invoice-reconciliation/email-inbox/{email_id}/revise-resubmit:
     get:
       operationId: v2_getReviseResubmitInvoiceEmailEligibility
