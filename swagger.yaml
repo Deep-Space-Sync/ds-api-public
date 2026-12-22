@@ -9785,6 +9785,74 @@ paths:
       summary: Who signed in to a project on a site day
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/attendance/companies:
+    get:
+      operationId: v2_portalV2ListSiteAttendanceCompanies
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - caller is not authorised to sign workers on for
+            this project
+        404:
+          description: The project does not exist in this workspace, or is archived
+        500:
+          description: Internal Server Error
+        503:
+          description: The project's companies could not be read
+      security:
+      - JWT_v2: []
+      summary: List a project's subcontractors and suppliers for supervised sign-on
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/attendance/sign-in:
+    post:
+      operationId: v2_portalV2SignInSitePerson
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        400:
+          description: Invalid name, mobile, company, worker_type, or date
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - caller is not authorised to sign workers on for
+            this project
+        404:
+          description: The project does not exist in this workspace, or is archived
+        409:
+          description: Person is already signed in on this mobile today
+        422:
+          description: Request body validation error
+        500:
+          description: Internal Server Error
+        503:
+          description: The sign-in could not be written
+      security:
+      - JWT_v2: []
+      summary: Sign someone on to a project's site without a phone or email
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/site-onboarding/projects/{projectId}/attendance/sign-out:
     post:
       operationId: v2_portalV2SignOutSitePerson
