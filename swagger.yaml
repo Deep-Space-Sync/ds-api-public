@@ -109059,6 +109059,11 @@ paths:
                 - html
                 type: object
               type: array
+            page_size:
+              enum:
+              - A4
+              - A3
+              type: string
             title:
               type: string
             unsplittable_selectors:
