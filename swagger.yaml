@@ -22045,6 +22045,25 @@ paths:
               type: string
             gstRegistered:
               type: boolean
+            itpSettings:
+              properties:
+                approvers:
+                  enum:
+                  - managers
+                  - collaborators
+                  type: string
+                defaultSignoffRoles:
+                  items:
+                    type: string
+                  maxItems: 4
+                  type: array
+                holdRule:
+                  enum:
+                  - accept
+                  - warn
+                  type: string
+              type: object
+              x-nullable: true
             legalName:
               type: string
             logoUrl:
@@ -22100,6 +22119,13 @@ paths:
             type: object
         401:
           description: Unauthorized
+        403:
+          description: 'Only a workspace manager can change who approves ITPs or what
+            happens
+
+            at a hold. Nothing of the save is written.
+
+            '
         422:
           description: Validation Error
         500:
