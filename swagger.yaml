@@ -7780,6 +7780,31 @@ paths:
         project
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/project-inductions/projects/{projectId}/remind-all:
+    post:
+      operationId: v2_portalV2RemindAllProjectInductions
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Remind all eligible confirmed workers with outstanding inductions on
+        a project (POR-130)
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/project-inductions/{kindeId}/projects/{projectId}/remind:
     post:
       operationId: v2_portalV2RemindProjectInductions
@@ -7917,6 +7942,32 @@ paths:
       - JWT_v2: []
       summary: A Subbie Admin approves or rejects a worker's site induction on one
         project
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/bookings/confirm-all:
+    post:
+      operationId: v2_portalV2ConfirmProjectBookings
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        400:
+          description: Bad Request
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Confirm an explicit list of pending bookings on one project (POR-130)
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/cans/{canId}/ci-draft/ai:
@@ -8911,6 +8962,68 @@ paths:
       security:
       - JWT_v2: []
       summary: Update portal Subcontract Claim (v2)
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontract-claims/{claimId}/submit:
+    post:
+      operationId: v2_portalV2SubmitSubcontractClaim
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: claimId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Bad Request
+        404:
+          description: Not Found
+        409:
+          description: Conflict
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Submit or resubmit a Draft subcontract claim (POR-130)
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontract-claims/{claimId}/withdraw:
+    post:
+      operationId: v2_portalV2WithdrawSubcontractClaim
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: claimId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        404:
+          description: Not Found
+        409:
+          description: Conflict
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Withdraw a submitted subcontract claim back to Draft for revision (POR-130)
       tags:
       - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontracts:
@@ -11331,6 +11444,113 @@ paths:
       summary: Give project access to held workers whose project inductions are done
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/worker-profiles:
+    get:
+      operationId: v2_portalV2ListWorkerProfiles
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: List confirmed worker profiles and licences scoped to caller role (POR-130
+        / POR-121)
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/worker-profiles/{memberId}:
+    patch:
+      operationId: v2_portalV2UpdateWorkerProfile
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: memberId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        403:
+          description: Forbidden
+        404:
+          description: Not Found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Update a confirmed worker profile (trade, phone, emergency contact)
+        (POR-130)
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/worker-profiles/{memberId}/licences/{cdeId}/download-url:
+    get:
+      operationId: v2_portalV2WorkerLicenceDownloadUrl
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: memberId
+        required: true
+        type: string
+      - in: path
+        name: cdeId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        403:
+          description: Forbidden
+        404:
+          description: Not Found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Signed download URL for a worker licence document (POR-121 / POR-130)
+      tags:
+      - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/worker-profiles/{memberId}/role:
+    patch:
+      operationId: v2_portalV2ChangeWorkerRole
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: memberId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        400:
+          description: Bad Request
+        403:
+          description: Forbidden
+        404:
+          description: Not Found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Change a confirmed worker portal role preset (Admin only, non-self)
+        (POR-130)
+      tags:
+      - PortalApi
   /v2/portal/health:
     get:
       operationId: v2_portalApiHealth
@@ -11355,6 +11575,28 @@ paths:
       security:
       - JWT_v2: []
       summary: Get current user's company
+      tags:
+      - PortalApi
+  /v2/portal/me/company/bank-details:
+    post:
+      operationId: v2_portalProposeCompanyBankDetails
+      parameters:
+      - in: query
+        name: workspace_id
+        required: true
+        type: string
+      responses:
+        202:
+          description: Accepted
+        400:
+          description: Bad Request
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Propose payee bank details change for builder approval (POR-83 / POR-130)
       tags:
       - PortalApi
   /v2/portal/me/company/insurances:
