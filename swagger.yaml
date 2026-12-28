@@ -27909,6 +27909,92 @@ paths:
       - Cost
       x-ds-test-enabled: true
       x-min-permissions: isWorkspaceManager
+  /v2/workspaces/{workspaceId}/cost/po-register:
+    get:
+      operationId: v2_getWorkspacePoRegisterData
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: include
+        required: false
+        type: string
+      - default: 1
+        in: query
+        name: page
+        required: false
+        type: integer
+      - default: 5000
+        in: query
+        maximum: 5000
+        name: limit
+        required: false
+        type: integer
+      - in: query
+        name: project_id
+        required: false
+        type: string
+      - in: query
+        name: status
+        required: false
+        type: string
+      - in: query
+        name: currency
+        required: false
+        type: string
+      - in: query
+        name: search
+        required: false
+        type: string
+      - in: query
+        name: approval_stage
+        required: false
+        type: string
+      - default: date
+        enum:
+        - date
+        - amount
+        - status
+        - po_number
+        in: query
+        name: sort_by
+        required: false
+        type: string
+      - default: desc
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sort_order
+        required: false
+        type: string
+      responses:
+        200:
+          description: Success
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: string
+            type: object
+        400:
+          description: Bad Request
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden (Workspace Manager permission required)
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Get PO Register across All Projects (Workspace Manager only)
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isWorkspaceManager
   /v2/workspaces/{workspaceId}/cost/price-lists:
     get:
       operationId: v2_getCostPriceLists
@@ -78339,6 +78425,10 @@ paths:
         name: search
         required: false
         type: string
+      - in: query
+        name: approval_stage
+        required: false
+        type: string
       - default: date
         enum:
         - date
@@ -78497,6 +78587,27 @@ paths:
                       properties:
                         amount:
                           type: number
+                        approval_stage:
+                          properties:
+                            approval_id:
+                              type: string
+                            label:
+                              type: string
+                            stage_key:
+                              type: string
+                            step_name:
+                              type: string
+                              x-nullable: true
+                            step_number:
+                              type: integer
+                            total_steps:
+                              type: integer
+                            waiting_on_names:
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                          x-nullable: true
                         approved_by:
                           type: string
                         contract_type:
