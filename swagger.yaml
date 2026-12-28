@@ -11195,6 +11195,43 @@ paths:
         fill it in
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/worker-inductions/status:
+    post:
+      operationId: v2_portalV2PostBuilderWorkerInductionStatus
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            kinde_ids:
+              items:
+                type: string
+              type: array
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden - the caller holds no Active role in the workspace,
+            or holds a portal role
+        422:
+          description: More than 500 kinde_ids, or a malformed body
+        500:
+          description: Internal Server Error
+        503:
+          description: The caller's role or Worker Induction data could not be read
+      security:
+      - JWT_v2: []
+      summary: Batch read of portal Worker Induction statuses for a list of workers
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/worker-inductions/submissions/{submissionId}/approval-complete:
     post:
       operationId: v2_portalV2CompleteWorkerInductionApproval
