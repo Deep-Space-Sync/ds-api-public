@@ -67237,6 +67237,69 @@ paths:
         (COR-1265)
       tags:
       - Cost
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/contracts/{costContractId}/mark-sov-as-ps:
+    post:
+      operationId: v2_markHeadContractSovAsPs
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costContractId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            base_value:
+              type: number
+            boq_id:
+              type: string
+            boq_version_id:
+              type: string
+            cost_code_id:
+              type: string
+            ps_type:
+              type: string
+            qto_item_id:
+              type: string
+            sov_id:
+              type: string
+            title:
+              type: string
+          required:
+          - sov_id
+          type: object
+      responses:
+        200:
+          description: Existing SOV line marked as provisional sum with zero value
+            delta
+        400:
+          description: Invalid request or variation line
+        401:
+          description: Unauthorized
+        403:
+          description: Access denied
+        404:
+          description: Contract or SOV line not found
+        409:
+          description: SOV line is already marked as a provisional sum
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Mark Existing Head Contract SOV Line as Provisional Sum
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/contracts/{costContractId}/notice-periods/amend:
     post:
       operationId: v2_amendHeadContractNoticePeriod
@@ -67353,6 +67416,152 @@ paths:
       summary: Confirm the head contract's notice response periods
       tags:
       - Cost
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/contracts/{costContractId}/ps-duplicates/link:
+    post:
+      operationId: v2_linkHeadContractDuplicatePsLines
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costContractId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            ordinary_sov_id:
+              type: string
+            ps_sov_id:
+              type: string
+          required:
+          - ordinary_sov_id
+          - ps_sov_id
+          type: object
+      responses:
+        200:
+          description: Duplicate lines linked into one provisional sum line
+        400:
+          description: Invalid request
+        401:
+          description: Unauthorized
+        403:
+          description: Access denied
+        404:
+          description: Contract or SOV line not found
+        409:
+          description: Line in use in payment schedule or certified claims
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Link Duplicate Ordinary and Provisional Sum SOV Lines
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/contracts/{costContractId}/ps-duplicates/separate:
+    post:
+      operationId: v2_markHeadContractDuplicatePsSeparate
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costContractId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            ordinary_sov_id:
+              type: string
+            ps_sov_id:
+              type: string
+          required:
+          - ordinary_sov_id
+          - ps_sov_id
+          type: object
+      responses:
+        200:
+          description: Pair marked as separate
+        400:
+          description: Invalid request
+        401:
+          description: Unauthorized
+        403:
+          description: Access denied
+        404:
+          description: Contract or SOV lines not found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Mark Duplicate Ordinary and Provisional Sum Lines as Separate
+      tags:
+      - Cost
+      x-ds-test-enabled: true
+      x-min-permissions: isCostUser
+  /v2/workspaces/{workspaceId}/projects/{projectId}/cost/contracts/{costContractId}/ps-duplicates/undo:
+    post:
+      operationId: v2_undoHeadContractDuplicatePsLink
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: costContractId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          properties:
+            undo_id:
+              type: string
+          required:
+          - undo_id
+          type: object
+      responses:
+        200:
+          description: Duplicate link undone and both lines restored
+        400:
+          description: Invalid request
+        401:
+          description: Unauthorized
+        403:
+          description: Access denied
+        404:
+          description: Contract or undo record not found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Undo Duplicate Provisional Sum Line Link
+      tags:
+      - Cost
+      x-ds-test-enabled: true
       x-min-permissions: isCostUser
   /v2/workspaces/{workspaceId}/projects/{projectId}/cost/contracts/{costContractId}/retention-rules:
     get:
