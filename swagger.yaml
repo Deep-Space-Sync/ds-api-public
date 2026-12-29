@@ -36220,6 +36220,249 @@ paths:
       summary: Re-capture one numbered submission after a change made in Horizon
       tags:
       - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/observations:
+    get:
+      operationId: v2_dsSiteObservationsList
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: query
+        name: project_id
+        required: false
+        type: integer
+      - in: query
+        name: status
+        required: false
+        type: string
+      - in: query
+        name: classification
+        required: false
+        type: string
+      - in: query
+        name: source_kind
+        required: false
+        type: string
+      - in: query
+        name: source_submission_id
+        required: false
+        type: integer
+      - in: query
+        name: source_itp_id
+        required: false
+        type: string
+      - in: query
+        name: overdue
+        required: false
+        type: boolean
+      - in: query
+        name: q
+        required: false
+        type: string
+      responses:
+        200:
+          description: List of unified observations
+        401:
+          description: Unauthorized
+        403:
+          description: Not enabled for this workspace
+      security:
+      - JWT_v2: []
+      summary: List unified observations for a workspace or project
+      tags:
+      - DS Site Admin Integrations
+    post:
+      operationId: v2_dsSiteObservationsCreate
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Existing observation returned (idempotent retry)
+        201:
+          description: Observation created
+        401:
+          description: Unauthorized
+        403:
+          description: Not enabled for this workspace
+        422:
+          description: Validation error or forbidden direct status write
+      security:
+      - JWT_v2: []
+      summary: Raise a unified observation record
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/observations/context:
+    get:
+      operationId: v2_dsSiteObservationsContext
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Observation Wave 14 context and settings
+        401:
+          description: Unauthorized
+      security:
+      - JWT_v2: []
+      summary: Observation feature status and workspace rules settings
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/observations/submissions/{submissionId}/capture:
+    post:
+      operationId: v2_dsSiteObservationSubmissionCapture
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: submissionId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Capture outcome
+        401:
+          description: Unauthorized
+        502:
+          description: DS Site failed
+      security:
+      - JWT_v2: []
+      summary: Capture observations from one DS Site submission (idempotent)
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/observations/sweep:
+    post:
+      operationId: v2_dsSiteObservationsSweep
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Sweep summary
+        401:
+          description: Unauthorized
+        403:
+          description: M2M admin token required
+      security:
+      - JWT_v2: []
+      summary: Sweep recent observation and inspection submissions (M2M only)
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/observations/{observationId}:
+    get:
+      operationId: v2_dsSiteObservationGet
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: observationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Observation record and log
+        401:
+          description: Unauthorized
+        403:
+          description: Not enabled for this workspace
+        404:
+          description: Observation not found
+      security:
+      - JWT_v2: []
+      summary: Read one unified observation and its append-only log
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/observations/{observationId}/events:
+    post:
+      operationId: v2_dsSiteObservationEventsPost
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: observationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Updated derived observation and log
+        401:
+          description: Unauthorized
+        403:
+          description: Not enabled for this workspace
+        404:
+          description: Observation not found
+        422:
+          description: Validation error or forbidden direct status write
+      security:
+      - JWT_v2: []
+      summary: Append immutable event(s) to an observation's log
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/observations/{observationId}/links/action:
+    post:
+      operationId: v2_dsSiteObservationLinkActionPost
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: observationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Observation updated with linked action item
+        401:
+          description: Unauthorized
+        403:
+          description: Not enabled for this workspace
+        404:
+          description: Observation not found
+      security:
+      - JWT_v2: []
+      summary: Link an Action Item to an observation (independent lifecycles)
+      tags:
+      - DS Site Admin Integrations
+  /v2/workspaces/{workspaceId}/ds-site/observations/{observationId}/log:
+    get:
+      operationId: v2_dsSiteObservationLogGet
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: observationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: Append-only log entries
+        401:
+          description: Unauthorized
+        403:
+          description: Not enabled for this workspace
+        404:
+          description: Observation not found
+      security:
+      - JWT_v2: []
+      summary: Read the append-only event log of an observation
+      tags:
+      - DS Site Admin Integrations
   /v2/workspaces/{workspaceId}/ds-site/permits/{submissionId}/snapshots:
     get:
       operationId: v2_dsSitePermitSnapshots
