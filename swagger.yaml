@@ -28588,6 +28588,9 @@ paths:
       - in: query
         name: status
         type: string
+      - in: query
+        name: latest_only
+        type: boolean
       - enum:
         - workspace
         - project
@@ -28895,6 +28898,8 @@ paths:
               type: string
             trade_name:
               type: string
+            version_only:
+              type: boolean
           type: object
       responses:
         200:
@@ -28905,11 +28910,16 @@ paths:
           description: Validation error
         401:
           description: Unauthorized
+        403:
+          description: PRE-647. Archive or restore by someone who is not a workspace
+            admin
         404:
           description: Scope template not found
         409:
           description: PRE-620. A bid package's copy whose package is published (a
             change tenderers would see; change it through an addendum) or closed.
+            PRE-647. Restore when the template is already in the library, or the library
+            already holds a live version with the same number.
         500:
           description: Internal Server Error
       security:
