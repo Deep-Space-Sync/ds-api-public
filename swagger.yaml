@@ -8964,6 +8964,37 @@ paths:
       summary: Update portal Subcontract Claim (v2)
       tags:
       - PortalApi
+  /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontract-claims/{claimId}/payment-schedule/pdf:
+    get:
+      operationId: v2_portalV2GetSubcontractClaimPaymentSchedulePdf
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      - in: path
+        name: claimId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        403:
+          description: Forbidden
+        404:
+          description: Not Found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Get signed download URL for an issued payment schedule PDF (POR-132
+        / POR-133)
+      tags:
+      - PortalApi
   /v2/portal-v2/workspaces/{workspaceId}/projects/{projectId}/subcontract-claims/{claimId}/submit:
     post:
       operationId: v2_portalV2SubmitSubcontractClaim
