@@ -38508,14 +38508,20 @@ paths:
           description: Unauthorized
         403:
           description: 'as_user_id or scope=all from a caller who is not a workspace
-            manager of this workspace, or the plain listing from a caller who holds
-            a portal role in this workspace (COM-1810)
+            manager of this workspace; or (COM-1810/COM-1821/COM-1822, body code `portal_role_forbidden`,
+            no rows) an unfiltered listing or uninvolved entity lookup from a caller
+            who holds a portal role (subcontractor, client) in this workspace, or
+            from a token with no user that isn''t an admin-scope service token
 
             '
         500:
           description: Internal server error
         503:
-          description: The caller's role couldn't be read (COM-1810 fails closed)
+          description: 'COM-1810/COM-1821/COM-1822, body code `portal_role_lookup_failed`:
+            the caller''s role couldn''t be read, so the read is refused (fails closed).
+            Retry.
+
+            '
       security:
       - JWT_v2: []
       summary: List approval instances across a workspace (inbox)
@@ -89722,11 +89728,19 @@ paths:
         401:
           description: Unauthorized
         403:
-          description: The caller holds a portal role in this workspace (COM-1810)
+          description: 'COM-1810/COM-1821/COM-1822, body code `portal_role_forbidden`,
+            no rows: an unfiltered listing or uninvolved entity lookup from a caller
+            who holds a portal role (subcontractor, client) in this workspace, or
+            from a token with no user that isn''t an admin-scope service token.
+
+            '
         500:
           description: Internal server error
         503:
-          description: The caller's role couldn't be read (COM-1810 fails closed)
+          description: 'COM-1810/COM-1821/COM-1822, body code `portal_role_lookup_failed`:
+            the caller''s role couldn''t be read (fails closed). Retry.
+
+            '
       security:
       - JWT_v2: []
       summary: List approval instances
@@ -90031,10 +90045,21 @@ paths:
             type: object
         401:
           description: Unauthorized
+        403:
+          description: 'COM-1822, body code `portal_role_forbidden`: caller holds
+            a portal role in this workspace and is not involved in this approval (or
+            token has no user and no admin scope).
+
+            '
         404:
           description: Approval instance not found
         500:
           description: Internal server error
+        503:
+          description: 'COM-1822, body code `portal_role_lookup_failed`: caller''s
+            role couldn''t be read (fails closed). Retry.
+
+            '
       security:
       - JWT_v2: []
       summary: Get approval instance details
@@ -90181,10 +90206,21 @@ paths:
           description: Bad request - invalid action, state, or role mismatch
         401:
           description: Unauthorized
+        403:
+          description: 'COM-1822, body code `portal_role_forbidden`: caller holds
+            a portal role in this workspace and is not involved in this approval (or
+            token has no user and no admin scope).
+
+            '
         404:
           description: Approval instance not found
         500:
           description: Internal server error
+        503:
+          description: 'COM-1822, body code `portal_role_lookup_failed`: caller''s
+            role couldn''t be read (fails closed). Retry.
+
+            '
       security:
       - JWT_v2: []
       summary: Submit approval action
