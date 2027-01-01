@@ -51363,6 +51363,61 @@ paths:
       summary: 4-to-12 week workforce look-ahead zoom (DEL-835)
       tags:
       - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/workforce-board/project-requirements/{projectId}:
+    get:
+      operationId: v2_getMaintenanceWorkforceProjectRequirements
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Get project-required tickets for Workforce planning board (DEL-838)
+      tags:
+      - Maintenance Planner
+    put:
+      operationId: v2_putMaintenanceWorkforceProjectRequirements
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: projectId
+        required: true
+        type: integer
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Set project-required tickets for Workforce planning board (DEL-838)
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/workforce-board/publish:
     post:
       operationId: v2_publishMaintenanceWorkforceToDsSite
