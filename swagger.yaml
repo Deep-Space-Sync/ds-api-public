@@ -49554,6 +49554,30 @@ paths:
       summary: Update shared workspace licence/ticket types list (DEL-442)
       tags:
       - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/personnel/matrix:
+    get:
+      operationId: v2_getMaintenancePersonnelMatrix
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Competency matrix people x ticket types with multi-ticket filter (DEL-694)
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/personnel/passport-sync:
     post:
       operationId: v2_syncMaintenancePersonnelPassport
@@ -49581,6 +49605,30 @@ paths:
       security:
       - JWT_v2: []
       summary: Ingest worker tickets from DS Site passport (DEL-442)
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/personnel/register:
+    get:
+      operationId: v2_getMaintenancePersonnelRegister
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Unified personnel register with compliance status and next expiry (DEL-693)
       tags:
       - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/personnel/summary:
