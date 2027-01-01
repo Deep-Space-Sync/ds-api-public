@@ -49446,6 +49446,165 @@ paths:
       summary: Send periodic client report revision and publish to client portal
       tags:
       - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/personnel/import/commit:
+    post:
+      operationId: v2_commitMaintenancePersonnelImport
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Commit idempotent bulk import of people & tickets (DEL-695)
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/personnel/import/preview:
+    post:
+      operationId: v2_previewMaintenancePersonnelImport
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Dry-run preview for bulk import of people & tickets (DEL-695)
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/personnel/licence-types:
+    get:
+      operationId: v2_getMaintenancePersonnelLicenceTypes
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Shared workspace licence/ticket types list (DEL-442)
+      tags:
+      - Maintenance Planner
+    put:
+      operationId: v2_updateMaintenancePersonnelLicenceTypes
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Update shared workspace licence/ticket types list (DEL-442)
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/personnel/passport-sync:
+    post:
+      operationId: v2_syncMaintenancePersonnelPassport
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Ingest worker tickets from DS Site passport (DEL-442)
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/personnel/summary:
+    get:
+      operationId: v2_getMaintenancePersonnelSummary
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Personnel and ticket summary counts (DEL-695)
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/maintenance/portal/documents:
     get:
       operationId: v2_listMaintenancePortalDocuments
