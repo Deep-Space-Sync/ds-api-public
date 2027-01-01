@@ -50877,6 +50877,295 @@ paths:
       summary: Record a visit
       tags:
       - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/workforce-board:
+    get:
+      operationId: v2_getMaintenanceWorkforceBoard
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Workforce planning board (DEL-834)
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/workforce-board/allocations:
+    post:
+      operationId: v2_createMaintenanceWorkforceAllocations
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        201:
+          description: Created
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Create workforce allocation(s) or unavailable block(s)
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/workforce-board/allocations/check:
+    post:
+      operationId: v2_checkMaintenanceWorkforceAllocation
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Dry-run clash and availability check for workforce allocation
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/workforce-board/allocations/{allocationId}:
+    delete:
+      operationId: v2_deleteMaintenanceWorkforceAllocation
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: allocationId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Delete a workforce allocation
+      tags:
+      - Maintenance Planner
+    patch:
+      operationId: v2_patchMaintenanceWorkforceAllocation
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: allocationId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Move or update a workforce allocation
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/workforce-board/copy-week:
+    post:
+      operationId: v2_copyMaintenanceWorkforceWeek
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        201:
+          description: Created
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Copy last week's workforce allocations to target week
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/workforce-board/views:
+    get:
+      operationId: v2_listMaintenanceWorkforceBoardViews
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: List saved workforce board views
+      tags:
+      - Maintenance Planner
+    post:
+      operationId: v2_createMaintenanceWorkforceBoardView
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        201:
+          description: Created
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        409:
+          description: Conflict
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Save a workforce board view
+      tags:
+      - Maintenance Planner
+  /v2/workspaces/{workspaceId}/maintenance/workforce-board/views/{viewId}:
+    delete:
+      operationId: v2_deleteMaintenanceWorkforceBoardView
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: viewId
+        required: true
+        type: string
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Delete a saved workforce board view
+      tags:
+      - Maintenance Planner
+    put:
+      operationId: v2_replaceMaintenanceWorkforceBoardView
+      parameters:
+      - in: path
+        name: workspaceId
+        required: true
+        type: string
+      - in: path
+        name: viewId
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      responses:
+        200:
+          description: OK
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden
+        404:
+          description: Not found
+        422:
+          description: Validation error
+        500:
+          description: Internal Server Error
+      security:
+      - JWT_v2: []
+      summary: Replace a saved workforce board view
+      tags:
+      - Maintenance Planner
   /v2/workspaces/{workspaceId}/markups:
     get:
       operationId: v2_getWorkspaceMarkups
